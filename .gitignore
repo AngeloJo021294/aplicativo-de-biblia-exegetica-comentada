@@ -1,0 +1,8 @@
+# gerado por src/build.py
+site/dados/
+# fontes baixadas por src/baixar_fontes.sh
+fontes/
+*.zip
+node_modules/
+__pycache__/
+.env*
