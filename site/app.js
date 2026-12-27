@@ -78,7 +78,7 @@ for(const x in EXA)ABR[sem(x)]=EXA[sem(x)]??EXA[x];
 const acha=x=>EXA[x.normalize('NFC').toLowerCase()]??ABR[sem(x)];
 const ABAS=[['comentario','Comentário'],['palavras','Palavras'],['contexto','Contexto'],['refs','Referências'],['nota','Minha nota']];
 
-let IX,NV={},PT={},CP={},TT={t:[],c:{}},cur={b:'GEN',c:1,v:1},aba='comentario',txt=[],tok=0,meus={};
+let IX,NV={},PT={},CP={},TT={t:[],c:{},u:{}},cur={b:'GEN',c:1,v:1},aba='comentario',txt=[],tok=0,meus={};
 const cache={};
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 const larga=()=>matchMedia('(min-width:820px)').matches;
@@ -147,11 +147,12 @@ async function painel(manter){
   const espera=()=>{if(!manter)C.innerHTML='<p class="nt">Carregando…</p>'};
   try{
     if(aba==='comentario'){
-      espera();const [e,p,x]=await Promise.all([cap('estudo',K()),cap('panorama',K()),cap('explica',K())]);if(!ok())return;
+      espera();const ui=TT.u[i]||[],[e,p,x,...us]=await Promise.all([cap('estudo',K()),cap('panorama',K()),cap('explica',K()),...ui.map(n=>cap('dic',String(n)))]);if(!ok())return;
       const d=PT[i],n=notas(e),q=notas(p),cp=CP[K()],l=(x||[]).filter(y=>y[0]===cur.v);
       C.innerHTML=`<p class="cita">${esc(txt[cur.v-1])}</p>`+
         (d?`<section class="bl"><span class="sel">Exegese reformada</span>${[['exegese','Exegese'],['doutrina','Doutrina à luz de toda a Escritura'],['aplicacao','Aplicação']].filter(([k])=>d[k]).map(([k,n])=>`<h3>${n}</h3>${par(d[k])}`).join('')}<p class="nt">Escrita pelo Claude.</p></section>`:'')+
         n.map(x=>`<section class="bl"><span class="sel c">Nota de estudo · ${faixa(x)}</span>${rico(x[3])}</section>`).join('')+
+        us.map((t,k)=>`<section class="bl"><span class="sel">Histórico-cultural</span><h3>${esc(TT.t[ui[k]][0])}</h3>${rico(t)}</section>`).join('')+
         (l.length?`<section class="bl"><span class="sel c">Expressões explicadas</span>${l.map(([,o,p,t])=>`${p||o?`<h3>${esc(p||o)}</h3>`:''}${p&&o?`<p class="or" dir="auto">${esc(o)}</p>`:''}${rico(t)}`).join('')}</section>`:'')+
         q.map(x=>`<section class="bl"><span class="sel c">Visão do trecho · ${faixa(x)}</span>${rico(x[3])}</section>`).join('')+
         (cp?`<section class="bl"><span class="sel">O capítulo em perspectiva reformada</span>${par(cp)}<p class="nt">Escrito pelo Claude. Prove tudo pela Escritura (At 17.11).</p></section>`:'');
@@ -163,7 +164,7 @@ async function painel(manter){
     }
     if(aba==='contexto'){
       espera();const t=await cap('intro',cur.b);if(!ok())return;const te=TT.c[K()]||[];
-      C.innerHTML=(te.length?`<h3>Temas e pessoas deste capítulo</h3>${te.map(n=>`<button class="x" data-t="${n}"><b>${esc(TT.t[n][0])}</b><span>${TT.t[n][1]}</span></button>`).join('')}`:'')+`<h3>Introdução a ${esc(NOME[cur.b])}</h3>${rico(t||'')}`;
+      C.innerHTML=(te.length?`<h3>Temas, pessoas e costumes deste capítulo</h3>${te.map(n=>`<button class="x" data-t="${n}"><b>${esc(TT.t[n][0])}</b><span>${TT.t[n][1]}</span></button>`).join('')}`:'')+`<h3>Introdução a ${esc(NOME[cur.b])}</h3>${rico(t||'')}`;
     }
     if(aba==='refs'){
       espera();const o=(await cap('original',K()))?.[cur.v-1]?.[1]||[],l=[];
@@ -215,7 +216,7 @@ async function baixa(){
   try{await navigator.serviceWorker.ready;const f=[...l];await Promise.all([1,2,3,4].map(async()=>{let x;while(x=f.pop()){const r=await fetch('dados/'+x+'.json');if(!r.ok)throw 0;await r.blob();b.textContent=`Baixando: ${Math.round(++n/l.length*100)}%`}}));b.textContent='Pronto: a Bíblia inteira abre sem internet';ls('be-off','1')}
   catch{b.disabled=false;b.textContent='O download parou. Tentar de novo'}
 }
-function fontes(){dialogo('De onde vêm os textos',`<p><strong>Exegese reformada e resumo dos capítulos:</strong> escritos pelo Claude para este aplicativo. Podem conter erro; prove tudo pela Escritura (${liga('At 17.11')}).</p><p><strong>Notas de estudo, introduções, temas e dicionário bíblico:</strong> Aquifer Open Study Notes e Aquifer Open Bible Dictionary, © 2026 Mission Mutual, adaptação de Tyndale Open Study Notes e Tyndale Open Bible Dictionary, © 2023 Tyndale House Publishers. CC BY-SA 4.0. São evangélicas, mas não especificamente reformadas.</p><p><strong>Visão do trecho:</strong> Biblica Study Notes, © 2023 Biblica Inc. CC BY-SA 4.0.</p><p><strong>Expressões explicadas:</strong> unfoldingWord Translation Notes, © 2022 unfoldingWord. CC BY-SA 4.0. As notas foram resumidas aqui.</p><p><strong>Dicionário hebraico:</strong> UBS Dictionary of Biblical Hebrew, © 2023 United Bible Societies. CC BY-SA 4.0.</p><p><strong>Texto bíblico:</strong> Bíblia Livre (CC BY). <strong>Hebraico e grego:</strong> STEPBible, Tyndale House (CC BY 4.0). <strong>Referências:</strong> OpenBible.info (CC BY).</p><p>Licenças: creativecommons.org/licenses/by-sa/4.0 e creativecommons.org/licenses/by/4.0. As adaptações seguem as mesmas licenças.</p>`)}
+function fontes(){dialogo('De onde vêm os textos',`<p><strong>Exegese reformada, resumo dos capítulos e notas histórico-culturais:</strong> escritos pelo Claude para este aplicativo. Podem conter erro; prove tudo pela Escritura (${liga('At 17.11')}).</p><p><strong>Notas de estudo, introduções, temas e dicionário bíblico:</strong> Aquifer Open Study Notes e Aquifer Open Bible Dictionary, © 2026 Mission Mutual, adaptação de Tyndale Open Study Notes e Tyndale Open Bible Dictionary, © 2023 Tyndale House Publishers. CC BY-SA 4.0. São evangélicas, mas não especificamente reformadas.</p><p><strong>Visão do trecho:</strong> Biblica Study Notes, © 2023 Biblica Inc. CC BY-SA 4.0.</p><p><strong>Expressões explicadas:</strong> unfoldingWord Translation Notes, © 2022 unfoldingWord. CC BY-SA 4.0. As notas foram resumidas aqui.</p><p><strong>Dicionário hebraico:</strong> UBS Dictionary of Biblical Hebrew, © 2023 United Bible Societies. CC BY-SA 4.0.</p><p><strong>Texto bíblico:</strong> Bíblia Livre (CC BY). <strong>Hebraico e grego:</strong> STEPBible, Tyndale House (CC BY 4.0). <strong>Referências:</strong> OpenBible.info (CC BY).</p><p>Licenças: creativecommons.org/licenses/by-sa/4.0 e creativecommons.org/licenses/by/4.0. As adaptações seguem as mesmas licenças.</p><p><strong>Para ler mais sobre costumes:</strong> Ralph Gower, Novo Manual dos Usos e Costumes dos Tempos Bíblicos (CPAD). O livro tem direitos reservados e não é reproduzido aqui.</p>`)}
 
 /* ---------- diálogos ---------- */
 function dialogo(t,h){$('dtit').textContent=t;$('dc').innerHTML=h;$('dc').scrollTop=0;if(!$('dl').open)$('dl').showModal()}

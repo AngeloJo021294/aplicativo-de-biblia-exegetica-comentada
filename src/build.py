@@ -144,13 +144,23 @@ for r,tp in (('AquiferOpenStudyNotesThemes','Tema'),('AquiferOpenStudyNotesProfi
     for x in carrega(D,r):
         t=re.sub(r'^## .*\n','',limpa(x['content']))
         if len(t)>60: dic.append((x['title'].strip(),tp,t,[int(p['start_ref']) for p in x['associations']['passage']]))
+for l in open(S+'/costumes.txt').read().split('\n'):
+    if not l or l[0]=='#': continue
+    t,rs,c=(x.strip() for x in l.split('|')); ps=[]
+    for r in rs.split(','):
+        b,n,v=r.split('.'); v0,_,v1=v.partition('-'); assert 1<=int(v0)<=int(v1 or v0)<=len(text[(b,int(n))]),(t,r)
+        for x in range(int(v0),int(v1 or v0)+1): ps.append(BN[b]*10**6+int(n)*1000+x)
+    dic.append((t,'Histórico-cultural',c,ps))
+usos=collections.defaultdict(list)
 titulos=[]; tema=collections.defaultdict(list); reg=[]
 for n,(t,tp,c,ps) in enumerate(dic):
     reg.append((str(n),c)); titulos.append([t,tp])
+    if tp=='Histórico-cultural':
+        for p in ps: usos[f'{IDS[p//10**6-1]}.{p//1000%1000}.{p%1000}'].append(n)
     if tp!='Dicionário':
         for p in sorted({p//1000 for p in ps if 1<=p//10**6<=66 and p//1000%1000}): tema[f'{IDS[p//1000-1]}.{p%1000}'].append(n)
-print('dicionário',len(dic),write('dic',reg,900_000))
-json.dump({'t':titulos,'c':tema},open(O+'/titulos.json','w'),ensure_ascii=False,separators=(',',':'))
+print('costumes em',len(usos),'versículos'); print('dicionário',len(dic),write('dic',reg,900_000))
+json.dump({'t':titulos,'c':tema,'u':usos},open(O+'/titulos.json','w'),ensure_ascii=False,separators=(',',':'))
 idx={'n':[[i,[len(text[(i,c)]) for c in range(1,len(b['chapters'])+1)]] for i,b in zip(IDS,bl)],'blocos':index}
 # visão do capítulo, escrita para este aplicativo: src/capitulos/GEN.txt com linhas "1 texto"
 cap={}

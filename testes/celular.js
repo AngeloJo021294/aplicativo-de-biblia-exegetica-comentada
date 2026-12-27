@@ -8,7 +8,7 @@ ok('comentário',/Nota de estudo[^]*perspectiva reformada/.test(await corpo()));
 for(const a of['palavras','contexto','refs','nota']){await aba(a);await foto('c-'+a);ok(a,(await corpo()).length>60)}
 await m.fill('#nota','Lembrar disto');await P(1000);await m.tap('#marca');await m.reload();await P(900);ok('nota guardada',await m.inputValue('#nota')==='Lembrar disto');
 await aba('comentario');await m.tap('#fecha');await P(300);await m.tap('#bfav');await P(300);ok('favoritos',/Lembrar disto/.test(await m.innerText('#dc')));await m.tap('#dx');
-await m.goto(U+'#GEN-1-1');await P(700);await aba('palavras');await m.tap('.w[data-x]');await P(600);await foto('c-lex');ok('dicionário hebraico',(await m.innerText('#dc')).length>40);await m.tap('#dx');
+await m.goto(U+'#JHN-13-5');await P(900);ok('costume',/Lavar os pés/.test(await corpo()));await m.evaluate(()=>{painel.classList.add('cheio');[...document.querySelectorAll('.sel')].find(e=>/Histórico/.test(e.textContent)).scrollIntoView()});await P(300);await foto('c-costume');await m.goto(U+'#GEN-1-1');await P(700);await aba('palavras');await m.tap('.w[data-x]');await P(600);await foto('c-lex');ok('dicionário hebraico',(await m.innerText('#dc')).length>40);await m.tap('#dx');
 await aba('contexto');const t=await m.$('[data-t]');if(t){await t.tap();await P(500);ok('tema',(await m.innerText('#dc')).length>200);await m.tap('#dx')}
 await m.tap('#fecha');await P(300);await foto('c-ler');await m.tap('#bbusca');await m.fill('#q','aliança');await P(2500);await foto('c-busca');ok('busca',/versículos/.test(await m.innerText('#qs')));await m.tap('#dx');
 ok('largura',await m.evaluate(()=>document.documentElement.scrollWidth)<=390);
