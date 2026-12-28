@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Bíblia exegética</title>
+<meta name="claude:search" content="Bíblia de estudo em português, comentada versículo a versículo. A pessoa lê o texto, toca em um versículo e abre comentário, mapas e fotos, traduções, hebraico e grego, panorama do livro e referências. Tela branca com letras pretas, fotos e mapas coloridos. Também: Bíblia comentada, Bíblia de estudo, app da Bíblia.">
+<meta name="description" content="Bíblia de estudo em português, comentada versículo a versículo, com hebraico e grego, dicionário, temas e referências cruzadas.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light only">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bíblia">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/180.png">
+<style>
+@font-face{font-family:Figtree;src:url(fontes/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;src:url(fontes/figtree-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"EB Garamond";src:url(fontes/eb-garamond-latin-wght-normal.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"EB Garamond";src:url(fontes/eb-garamond-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:"EB Garamond";src:url(fontes/eb-garamond-greek-wght-normal.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:"EB Garamond";src:url(fontes/eb-garamond-greek-ext-wght-normal.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+1F00-1FFF}
+@font-face{font-family:"EB Garamond";src:url(fontes/eb-garamond-latin-wght-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Literata;src:url(fontes/literata-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Literata;src:url(fontes/literata-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Literata;src:url(fontes/literata-greek-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:Literata;src:url(fontes/literata-greek-ext-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+1F00-1FFF}
+@font-face{font-family:"Noto Serif Hebrew";src:url(fontes/noto-serif-hebrew-hebrew-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root{color-scheme:light only;--bg:#fff;--ink:#000;--soft:#555;--panel:#fff;--card:#f4f4f4;--line:#d9d9d9;--sel:#ececec;--fs:22px;--lh:1.5;--serif:"EB Garamond",Georgia,serif;--tit:"EB Garamond",Georgia,serif}
+:root[data-letra=livro]{--serif:Literata,Georgia,serif;--tit:Literata,Georgia,serif;--lh:1.6}:root[data-letra=simples]{--serif:Figtree,system-ui,sans-serif;--tit:Figtree,system-ui,sans-serif;--lh:1.6}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #000;outline-offset:2px}
+[hidden]{display:none!important}
+header{background:#fff;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);display:flex;gap:8px;align-items:center;padding:10px 16px;flex:none}
+header b{font-weight:800;font-size:18px;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
+header button{min-height:44px;border-radius:22px;padding:0 16px;background:var(--card);font-weight:600;white-space:nowrap}
+header button:hover{background:var(--sel)}
+header .ic{padding:0;width:44px;display:grid;place-items:center;flex:none}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}
+#ler{overflow-y:auto;padding:clamp(20px,3.5vw,48px) clamp(12px,3.5vw,56px) 80px;scroll-behavior:smooth}
+#ler>div{max-width:680px;margin:auto}
+h1{font:600 clamp(44px,7vw,64px)/1 var(--tit);margin:0;letter-spacing:-.02em}
+.sub{color:var(--soft);margin:8px 0 20px}
+.v{display:flex;gap:12px;width:100%;text-align:left;padding:9px 12px;border-radius:14px;font:400 var(--fs)/var(--lh) var(--serif);align-items:baseline}
+.v:hover{background:var(--panel)}
+.v[aria-pressed=true]{background:var(--sel);box-shadow:inset 4px 0 #000}
+.v i{font:700 14px Figtree,sans-serif;color:var(--soft);width:28px;flex:none;text-align:right;position:relative}
+.v[aria-pressed=true] i{color:#000}
+.v[data-v="1"] span::first-letter{font-size:1.9em;font-weight:600;line-height:1;margin-right:.02em}
+.cur{margin:8px 12px 12px 52px;padding:12px 16px;border:1.5px solid #000;border-radius:16px;font-size:15.5px;line-height:1.5}.cur b{display:block;font:italic 600 20px/1.2 var(--tit);margin-bottom:3px}.cur.us{display:block;width:calc(100% - 64px);text-align:left;border-style:dashed}
+.pan p{margin:0 0 12px;font:400 19px/1.5 var(--serif)}.pan ul{margin:0 0 14px;padding-left:20px;font:400 19px/1.45 var(--serif)}.pan li{margin-bottom:5px}.pan h3{margin:20px 0 4px}
+.cp{border-top:1px solid var(--line)}.cp summary{cursor:pointer;list-style:none;display:flex;gap:12px;padding:12px 0;min-height:44px;font:400 18px/1.4 var(--serif)}.cp summary::-webkit-details-marker{display:none}.cp summary b{font:600 24px/1.1 var(--tit);width:38px;flex:none}.cp div{padding:0 0 14px 50px;font:400 18px/1.5 var(--serif)}.cp div p{margin:0 0 8px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin:6px 0 4px}.op button{min-height:56px;border-radius:14px;background:var(--card);padding:8px}.op [aria-pressed=true]{background:#000;color:#fff}
+.v.fav span{text-decoration:underline 2px #000;text-underline-offset:5px}
+.nav{display:flex;gap:10px;margin-top:28px}
+.nav button,.b{min-height:46px;border-radius:23px;padding:8px 20px;font-weight:600;background:var(--sel);color:#000}
+.nav button{flex:1}.b.p{background:#000;color:#fff}.b:disabled{opacity:.6;cursor:default}
+#painel{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#topo{padding:20px clamp(16px,3vw,40px) 0;flex:none}
+#topo>div{display:flex;align-items:center;gap:4px}
+h2{font:600 30px/1.1 var(--tit);letter-spacing:-.01em;margin:0 auto 0 0}
+.ic2{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#000;flex:none}
+.ic2:hover{background:var(--sel)}.ic2.on svg{fill:#000;stroke:#000}
+#abas{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+#abas button,.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;font-weight:600;color:var(--soft)}
+#abas button[aria-selected=true],.chip[aria-pressed=true]{background:#000;color:#fff}
+#corpo{overflow-y:auto;padding:6px clamp(16px,3vw,40px) 60px;flex:1}
+#corpo>*{max-width:640px}
+h3{font:700 22px/1.2 var(--tit);margin:24px 0 6px}h3:first-child{margin-top:6px}
+#corpo p{margin:0 0 12px;line-height:1.65;font-size:17px}
+.cita{font-family:var(--serif);font-size:20px!important;line-height:1.45!important;color:var(--soft)}
+.r{color:#000;font:inherit;font-weight:600;padding:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-align:left}
+.nt{font-size:14px!important;color:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.ws{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.w{text-align:left;background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.w big{font:500 25px/1.5 "Noto Serif Hebrew",var(--serif)}.w em{font-size:14px;color:var(--soft)}
+.w strong{font-size:16px;line-height:1.3}.w small{font-size:13px;color:var(--soft);line-height:1.35}
+.x{display:block;width:100%;text-align:left;background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:8px}
+.x b{color:#000;display:block}.x span{font-family:var(--serif);font-size:18px;line-height:1.4;display:block}.x mark{background:#000;color:#fff;border-radius:3px;padding:0 2px}
+textarea{width:100%;min-height:180px;border:2px solid var(--line);border-radius:16px;background:var(--card);padding:14px;resize:vertical;font-size:17px}
+dialog{border:0;border-radius:24px;padding:0;background:var(--bg);color:var(--ink);width:min(760px,calc(100vw - 24px));max-height:86dvh;box-shadow:0 20px 70px #0006}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0009}
+.dt{display:flex;gap:8px;align-items:center;padding:16px 16px 8px 22px;flex:none}.dt h2{font-size:27px}
+.dc{overflow-y:auto;padding:4px 22px 24px}
+input[type=search]{width:100%;height:48px;border-radius:24px;border:2px solid var(--line);background:var(--panel);padding:0 18px;font-size:17px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
+.gr.n{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+.gr button{min-height:46px;border-radius:12px;background:var(--panel);font-weight:600;padding:4px 10px;text-align:left}
+.gr.n button{text-align:center}.gr button:hover,.gr [aria-current]{background:var(--sel);color:#000}
+#aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:22px;z-index:9;max-width:90vw;font-weight:500}
+.bl{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}.bl:first-child,.cita+.bl{border:0;margin-top:0;padding-top:0}
+.sel{display:inline-block;font-size:13px;font-weight:700;background:#000;color:#fff;border-radius:6px;padding:3px 9px;margin-bottom:8px}.sel.c{background:#fff;color:#000;box-shadow:inset 0 0 0 1.5px #000}
+.or+p{margin-top:0}.or{margin:0 0 4px!important;font:500 19px/1.5 var(--serif),"Noto Serif Hebrew";color:var(--soft)}
+#res{border:1.5px solid #000;border-radius:16px;margin:0 0 20px}#res summary{cursor:pointer;font-weight:700;padding:13px 16px;min-height:44px}#res p{margin:0;padding:0 16px 14px;font:400 19px/1.5 var(--serif)}
+input[type=search]{appearance:none}input::-webkit-search-cancel-button{display:none}
+#mp{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;overflow:hidden}#mp[open]{display:block}
+#tela{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.mt{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}.mt button{pointer-events:auto}.mt .b:not(.p){background:#fff;box-shadow:inset 0 0 0 1.5px #000}
+.mz{position:absolute;right:12px;top:calc(72px + env(safe-area-inset-top));display:grid;gap:8px}.mz button{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #000;font-size:24px;line-height:1}
+#mcar{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));margin:0;text-align:center;font-weight:600;pointer-events:none}#mcar:not(:empty){background:#fff;border:1.5px solid #000;border-radius:16px;padding:10px 14px}
+#mfi{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;max-height:44%;overflow-y:auto;background:#fff;border:1.5px solid #000;border-radius:20px;padding:14px 18px}#mfi h3{margin:0 44px 2px 0;font-size:20px}#mfi p{margin:0 0 8px}#mfi .nt{padding-right:36px}#mfi .row{margin:8px 0 0}#mfi .row .b{flex:1;padding:8px 10px}.fx{position:absolute;top:6px;right:6px}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.ch{min-height:40px;border-radius:20px;padding:4px 14px;background:var(--card);font-weight:600}
+.mini{position:relative;display:block;width:100%;height:230px;border:1.5px solid #000;border-radius:16px;overflow:hidden;padding:0}.mini canvas{width:100%;height:100%;display:block}.mini b{position:absolute;left:10px;bottom:10px;background:#000;color:#fff;border-radius:20px;padding:7px 16px}
+.fig{display:block;padding:0;text-align:left;flex:none}.fig span{display:grid;place-items:center;background:var(--card);border-radius:12px;overflow:hidden;height:118px;width:158px;font-size:13px}.fig img{width:100%;height:100%;object-fit:cover}.fig small{display:block;font-size:13px;line-height:1.3;padding:5px 2px 0;max-width:158px}
+.tira{display:flex;gap:10px;overflow-x:auto;margin:0 0 18px}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 10px}.fig.g span{width:100%}.fig.g small{max-width:none}
+.pq{font:400 19px/1.5 var(--serif);margin:10px 0 12px}
+#zoom{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;background:#000;overflow:hidden}#zoom[open]{display:block}#zimg{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;touch-action:none;user-select:none}#zcx{position:absolute;inset:0;touch-action:none}#zx{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));background:#fff}#zst{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));margin:0;color:#fff;text-align:center;font-weight:600;text-shadow:0 1px 4px #000;pointer-events:none}
+.amp{width:100%;padding:0;border:0;display:grid;place-items:center;background:var(--card);border-radius:14px;min-height:180px;overflow:hidden}.amp span,.amp img{display:block;width:100%;height:auto;max-height:60dvh;object-fit:contain}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.fr a{display:block;background:#ededed;color:#000;border-radius:16px;padding:12px 14px;text-decoration:none}.fr b{display:block;font-size:19px}.fr span{font-size:14px;line-height:1.3;display:block}.tr{border-top:1px solid var(--line);padding:14px 0}.tr p{font-family:var(--serif);font-size:20px!important;line-height:1.45!important;margin:4px 0 6px!important}.tr small{color:var(--soft)}
+#semnet{border:1.5px solid #000;border-radius:16px;padding:14px 16px;margin:0 0 22px}#semnet p{margin:2px 0 10px}
+#fecha,#alca{display:none}
+#pe{display:flex;gap:8px;padding:10px clamp(16px,3vw,40px) 12px;flex:none;border-top:1px solid var(--line)}#pe button{flex:1;padding:8px 10px}#pe button:disabled{opacity:.45}
+@media(max-width:819px){
+ main{display:block;position:relative}#ler{height:100%}
+ #painel{position:absolute;inset:auto 0 0;height:64%;border-radius:26px 26px 0 0;border:1px solid #000;border-bottom:0;box-shadow:0 -6px 30px #0003;transition:transform .25s,height .25s}
+ #painel.cheio{height:100%;border-radius:0}
+ #alca{display:grid;place-items:center;height:28px;flex:none;width:100%}#alca::after{content:'';width:44px;height:5px;border-radius:3px;background:var(--soft);opacity:.6}
+ #painel.off{transform:translateY(110%);visibility:hidden}#fecha{display:grid}
+ #topo{padding-top:0}#abas{padding:8px 0}#corpo{overscroll-behavior:contain;padding-bottom:28px}main.ab #ler{padding-bottom:70vh}h2{font-size:27px}
+ header{padding:8px 12px;gap:6px}header button{padding:0 14px}
+}
+@media(max-width:560px){header b{display:none}#livro{margin-right:auto;overflow:hidden;text-overflow:ellipsis}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><b>Bíblia exegética</b>
+<button id="livro" aria-haspopup="dialog">Gênesis 1</button>
+<button class="ic" id="bmapa" aria-label="Mapa bíblico"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></button>
+<button class="ic" id="bbusca" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+<button class="ic" id="bfav" aria-label="Meus versículos"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
+<button class="ic" id="bfs" aria-label="Letra e tamanho">Aa</button>
+</header>
+<main id="m"><section id="ler" aria-label="Texto bíblico"><div><div id="semnet" hidden><b>Use sem internet</b><p>Baixe uma vez, de preferência no Wi-Fi (cerca de 95 MB), e o aplicativo inteiro abre sem internet.</p><button class="b p" id="baixar">Baixar agora</button></div><h1 id="tit">Gênesis 1</h1><p class="sub" id="sub">Carregando o texto…</p><details id="res" hidden><summary>O que este capítulo ensina</summary><p id="rest"></p></details><div id="vs"></div><div class="nav"><button id="ant">Anterior</button><button id="prox">Próximo</button></div>
+<p class="nt" style="margin-top:28px"><button class="r" id="off">Baixar tudo para usar sem internet</button></p><p class="nt" id="phd"><button class="r" id="offhd">Baixar também as fotos em alta</button></p><p class="nt"><button class="r" id="fontes">De onde vêm os textos</button></p></div></section>
+<aside id="painel" aria-label="Comentário"><button id="alca" aria-label="Expandir ou reduzir o comentário"></button><div id="topo"><div><h2 id="ref"></h2>
+<button class="ic2" id="copia" aria-label="Copiar versículo"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg></button>
+<button class="ic2" id="marca" aria-label="Marcar versículo"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
+<button class="ic2" id="fecha" aria-label="Fechar comentário"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div id="abas" role="tablist"></div></div><div id="corpo" role="tabpanel"></div><div id="pe"><button class="b" id="va">Versículo anterior</button><button class="b" id="vp">Próximo versículo</button></div></aside></main>
+<dialog id="dl" aria-labelledby="dtit"><div class="dt"><h2 id="dtit"></h2><button class="ic2" id="dx" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dc" id="dc"></div></dialog>
+<dialog id="mp" aria-label="Mapa bíblico"><canvas id="tela" aria-label="Mapa das terras bíblicas"></canvas><div class="mt"><button class="b" id="mfe">Voltar</button><button class="b p" id="mvi">Viagens</button></div><p id="mcar" role="status"></p><div class="mz"><button id="mais1" aria-label="Aproximar">+</button><button id="menos" aria-label="Afastar">−</button></div><div id="mfi" hidden></div></dialog>
+<dialog id="zoom" aria-label="Foto em tela cheia"><div id="zcx"><img id="zimg" alt=""></div><button class="ic2" id="zx" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><p id="zst" role="status"></p></dialog>
+<div id="aviso" role="status" hidden></div>
+<script src="mapa.js"></script>
+<script src="app.js"></script>
+</body></html>
