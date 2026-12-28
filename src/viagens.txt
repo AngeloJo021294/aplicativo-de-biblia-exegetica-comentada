@@ -1,0 +1,147 @@
+# Viagem: "# título"; paradas: lugar (id do ACAI) | versículo | texto. Textos originais deste aplicativo.
+# Abraão: de Ur à terra prometida
+Ur | GEN.11.31 | A família de Abrão sai de Ur, cidade rica que adorava o deus lua.
+Haran | GEN.12.1 | Em Harã Deus chama: sai da tua terra. A promessa vem antes de qualquer mérito.
+Shechem | GEN.12.6-7 | Na terra ocupada por cananeus, o Senhor aparece, e Abrão levanta um altar.
+Bethel | GEN.12.8 | Outro altar, entre Betel e Ai. Ele invoca o nome do Senhor.
+Egypt | GEN.12.10 | A fome o leva ao Egito, onde ele mente sobre Sarai. Deus guarda a promessa apesar dele.
+Hebron | GEN.13.18 | De volta, mora junto aos carvalhos de Manre, em Hebrom.
+Beersheba | GEN.21.33 | Em Berseba invoca o Senhor, o Deus eterno.
+Moriah | GEN.22.2 | Em Moriá Deus provê o cordeiro no lugar do filho.
+# Jacó: fuga e volta
+Beersheba | GEN.28.10 | Jacó foge de Esaú, sozinho e sem nada.
+Bethel | GEN.28.12-15 | No sonho da escada Deus promete estar com ele. Graça para um enganador.
+Haran | GEN.29.4 | Serve a Labão vinte anos e também é enganado.
+Mahanaim | GEN.32.1-2 | Na volta, anjos de Deus vêm ao encontro dele.
+Penuel | GEN.32.30 | Luta com Deus, sai mancando e recebe o nome de Israel.
+Shechem | GEN.33.18 | Chega em paz à terra.
+Bethel | GEN.35.6-7 | Volta a Betel e cumpre o voto.
+Bethlehem | GEN.35.19 | Raquel morre perto de Belém, ao nascer Benjamim.
+Hebron | GEN.35.27 | Reencontra Isaque, seu pai.
+# O êxodo: do Egito às campinas de Moabe
+Rameses | EXO.12.37 | Israel sai do Egito na noite da Páscoa, debaixo do sangue do cordeiro.
+Succoth.2 | EXO.13.20 | Primeira parada. A nuvem e o fogo vão na frente.
+Marah | EXO.15.23-25 | A água amarga se torna doce. O lugar exato é incerto.
+Elim | EXO.15.27 | Doze fontes e setenta palmeiras: descanso no deserto.
+Rephidim | EXO.17.6-8 | Água da rocha e vitória contra Amaleque.
+SinaiMount | EXO.19.1-6 | Deus dá a lei a um povo já resgatado. A posição tradicional é esta; há outras propostas.
+Kadesh-barnea | NUM.13.26 | O povo não crê, e a geração inteira morre no deserto.
+HorMount | NUM.20.23-28 | Morre Arão, e Eleazar recebe as vestes.
+NeboMount | DEU.34.1-5 | Moisés vê a terra de longe e morre. Josué, e não a lei, leva o povo ao descanso.
+# Josué: a entrada na terra
+Shittim | JOS.2.1 | De Sitim saem os espias que Raabe esconde.
+Jericho | JOS.6.20 | Os muros caem pela fé, não pela força.
+Ai | JOS.7.4-5 | O pecado de Acã traz derrota.
+EbalMount | JOS.8.30-34 | A lei é lida por inteiro diante de todos.
+Gibeon | JOS.10.12-13 | O Senhor luta por Israel.
+Hazor | JOS.11.10-11 | Cai a principal cidade do norte.
+Shiloh | JOS.18.1 | A tenda do encontro é armada em Siló, e a terra é repartida.
+# Davi: de Belém ao trono
+Bethlehem | 1SA.16.13 | Samuel unge o filho mais novo de Jessé.
+ElahValley | 1SA.17.45 | Davi vence Golias em nome do Senhor dos Exércitos.
+Nob | 1SA.21.1 | Fugindo de Saul, recebe o pão sagrado.
+Adullam | 1SA.22.1-2 | Os aflitos se juntam a ele na caverna.
+Engedi | 1SA.24.3-6 | Poupa a vida de Saul.
+Ziklag | 1SA.30.6 | Tudo é queimado, e Davi se fortalece no Senhor.
+Hebron | 2SA.2.4 | É ungido rei de Judá.
+Jerusalem | 2SA.5.6-9 | Toma Jerusalém. Ali Deus promete um trono eterno.
+# Elias: do Carmelo ao Horebe
+Zarephath | 1KI.17.9-16 | A viúva estrangeira alimenta o profeta, e a farinha não acaba.
+CarmelMount | 1KI.18.38-39 | O fogo cai, e o povo confessa: só o Senhor é Deus.
+Jezreel.2 | 1KI.18.46 | Corre à frente do carro de Acabe.
+Beersheba | 1KI.19.3-4 | Com medo de Jezabel, pede a morte. Deus dá pão e descanso.
+SinaiMount | 1KI.19.11-13 | Em Horebe ouve a voz mansa e delicada.
+Damascus | 1KI.19.15-18 | Recebe nova missão. Deus guardou sete mil fiéis.
+Jericho | 2KI.2.4-11 | Perto do Jordão, sobe ao céu num redemoinho.
+# O exílio e a volta
+Jerusalem | 2KI.25.8-11 | A cidade é queimada em 586 a.C., como os profetas avisaram.
+Riblah | 2KI.25.6-7 | Zedequias é julgado diante do rei da Babilônia.
+Babylon | JER.29.10-14 | Setenta anos longe de casa, com promessa de volta.
+Susa | NEH.1.1-4 | Em Susã, Neemias chora pelos muros caídos. Ali também viveu Ester.
+Ahava | EZR.8.21-23 | Esdras jejua junto ao rio e confia na mão de Deus. O lugar é incerto.
+Jerusalem | NEH.6.15-16 | Templo e muros são refeitos, porque Deus agiu.
+# Nascimento e infância de Jesus
+Nazareth | LUK.1.26-31 | O anjo anuncia a Maria a vinda do Filho do Altíssimo.
+Bethlehem | LUK.2.4-7 | Jesus nasce na cidade de Davi, como disse Miqueias.
+Jerusalem | LUK.2.22-32 | É apresentado no templo, e Simeão vê a salvação.
+Egypt | MAT.2.13-15 | A família foge de Herodes.
+Nazareth | MAT.2.23 | Cresce em Nazaré, sujeito aos pais.
+Jerusalem | LUK.2.46-49 | Aos doze anos está na casa do Pai.
+# O ministério de Jesus
+Nazareth | MRK.1.9 | Sai de Nazaré para ser batizado por João no Jordão.
+Cana | JHN.2.1-11 | Em Caná transforma água em vinho, seu primeiro sinal.
+Capernaum | MAT.4.13 | Faz de Cafarnaum a base do ministério.
+Nain | LUK.7.11-15 | Devolve a vida ao filho da viúva.
+Sychar | JHN.4.5-26 | Revela-se à mulher samaritana junto ao poço.
+Bethsaida | LUK.9.10-17 | Perto de Betsaida alimenta a multidão.
+Tyre | MAT.15.21-28 | Na região de Tiro, atende à mulher cananeia.
+CaesareaPhilippi | MAT.16.13-16 | Pedro confessa: tu és o Cristo.
+# Jesus vai para a cruz
+Jericho | LUK.19.1-10 | Zaqueu é achado por aquele que veio buscar o perdido.
+Bethany | JHN.11.43-44 | Lázaro sai do túmulo.
+Bethphage | MAT.21.1-9 | Entra em Jerusalém montado num jumentinho.
+Gethsemane | MAT.26.36-39 | Aceita o cálice que o Pai lhe dá.
+Golgotha | JHN.19.17-18 | Morre no lugar do seu povo. O ponto exato é discutido.
+Emmaus | LUK.24.13-27 | Ressuscitado, mostra em toda a Escritura o que falava dele.
+OlivesMount | ACT.1.9-12 | Sobe ao céu e promete voltar.
+# Filipe e Pedro: o evangelho sai de Jerusalém
+Jerusalem | ACT.2.41 | O Espírito é derramado, e três mil creem.
+Samaria | ACT.8.5-8 | Filipe prega aos samaritanos.
+Gaza | ACT.8.26-38 | No caminho de Gaza o etíope entende Isaías 53.
+Lod | ACT.9.32-35 | Pedro cura Eneias.
+Joppa | ACT.9.36-43 | Tabita volta à vida.
+Caesarea | ACT.10.44-48 | O Espírito vem sobre gentios na casa de Cornélio.
+# Paulo: conversão e primeiros anos
+Jerusalem | ACT.9.1-2 | Saulo sai com cartas para prender cristãos.
+Damascus | ACT.9.3-19 | Cristo o derruba, chama e salva. Graça soberana.
+Jerusalem | ACT.9.26-28 | Barnabé o apresenta aos apóstolos.
+Tarsus | ACT.9.30 | Volta à cidade natal.
+Antioch | ACT.11.25-26 | Ensina em Antioquia, onde os discípulos são chamados cristãos.
+# Paulo: primeira viagem missionária
+Antioch | ACT.13.1-3 | O Espírito separa Barnabé e Saulo.
+Salamis | ACT.13.5 | Em Chipre pregam nas sinagogas.
+Paphos | ACT.13.6-12 | O governador Sérgio Paulo crê.
+Perga | ACT.13.13 | João Marcos volta para casa.
+Antioch.2 | ACT.13.48 | Creram todos os destinados para a vida eterna.
+Iconium | ACT.14.1-6 | A cidade se divide.
+Lystra | ACT.14.8-20 | Tentam adorá-los como deuses e depois apedrejam Paulo.
+Derbe | ACT.14.20-22 | Fazem discípulos e voltam fortalecendo as igrejas.
+Attalia | ACT.14.25-26 | Do porto navegam de volta a Antioquia.
+# Paulo: segunda viagem missionária
+Antioch | ACT.15.40-41 | Parte com Silas, entregue à graça do Senhor.
+Lystra | ACT.16.1-3 | Timóteo se junta a eles.
+Troas | ACT.16.8-10 | A visão do homem macedônio: passa e ajuda-nos.
+Philippi | ACT.16.14-34 | O Senhor abre o coração de Lídia; o carcereiro crê.
+Thessalonica | ACT.17.1-4 | Prova pelas Escrituras que o Cristo devia sofrer.
+Berea | ACT.17.10-12 | Os bereanos examinam a Escritura todos os dias.
+Athens | ACT.17.22-31 | No Areópago anuncia o Deus desconhecido.
+Corinth | ACT.18.9-11 | Tenho muito povo nesta cidade, diz o Senhor.
+Ephesus | ACT.18.19-21 | Visita breve a Éfeso.
+Caesarea | ACT.18.22 | Desembarca e segue para Antioquia.
+# Paulo: terceira viagem missionária
+Antioch | ACT.18.23 | Sai fortalecendo os discípulos.
+Ephesus | ACT.19.8-20 | Fica cerca de três anos. Queimam-se livros de magia.
+Philippi | ACT.20.1-6 | Percorre a Macedônia e a Grécia.
+Corinth | ACT.20.2-3 | Passa três meses na Grécia, onde provavelmente escreveu Romanos.
+Troas | ACT.20.7-12 | Êutico cai da janela e volta vivo.
+Miletus | ACT.20.17-38 | Despede-se dos presbíteros de Éfeso.
+Tyre | ACT.21.3-6 | Oração de joelhos na praia.
+Jerusalem | ACT.21.30-33 | É preso no templo.
+# Paulo: viagem a Roma
+Caesarea | ACT.25.11-12 | Depois de dois anos preso, apela a César.
+Sidon | ACT.27.3 | É bem tratado e visita os amigos.
+Myra | ACT.27.5-6 | Troca de navio.
+FairHavens | ACT.27.8-12 | Avisa do perigo e não é ouvido.
+Malta | ACT.28.1-10 | O navio se perde, mas ninguém morre, como Deus prometeu.
+Syracuse | ACT.28.12 | Três dias na Sicília.
+Puteoli | ACT.28.13-14 | Encontra irmãos na Itália.
+Rome | ACT.28.30-31 | Prega o reino de Deus com liberdade, preso a uma corrente.
+# As sete igrejas do Apocalipse
+Patmos | REV.1.9 | João está exilado por causa da palavra de Deus.
+Ephesus | REV.2.1-7 | Doutrina firme, mas o primeiro amor foi deixado.
+Smyrna | REV.2.8-11 | Pobre e perseguida, e mesmo assim rica.
+Pergamum | REV.2.12-17 | Fiel onde está o trono de Satanás, mas tolera erro.
+Thyatira | REV.2.18-29 | Tolera Jezabel.
+Sardis | REV.3.1-6 | Tem nome de que vive e está morta.
+Philadelphia | REV.3.7-13 | Pouca força e uma porta aberta.
+Laodicea | REV.3.14-22 | Morna. Cristo está à porta e bate.

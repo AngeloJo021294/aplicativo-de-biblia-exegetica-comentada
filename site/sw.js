@@ -1,7 +1,7 @@
 // guarda o aplicativo no aparelho: tela sempre da internet quando houver, dados e letras do que já foi baixado
 importScripts('dados/versao.js');
 const D='dados-'+VERSAO,T='tela';
-const TELA=['./','index.html','app.js','app.webmanifest','icones/192.png'];
+const TELA=['./','index.html','app.js','mapa.js','app.webmanifest','icones/192.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(T).then(c=>c.addAll(TELA)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==D&&x!==T).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{

@@ -7,6 +7,8 @@ Bíblia de estudo em português, comentada versículo a versículo, feita para o
 - **Comentário**: exegese reformada (110 versículos), notas de estudo, expressões explicadas, visão do trecho e o capítulo em perspectiva reformada (os 1.189 capítulos) e costumes da época. Todos os 31.104 versículos têm pelo menos uma nota.
 - **Palavras**: hebraico e grego palavra por palavra, com sentido em português e dicionário hebraico.
 - **Contexto**: temas, pessoas e introdução ao livro.
+- **Mapas e fotos**: mapa interativo com 1.029 lugares, 17 viagens passo a passo e cerca de 1.300 fotos.
+- **Traduções**: cinco em português, três com a Bíblia inteira e duas só com o Novo Testamento.
 - **Referências** cruzadas e **Minha nota**, guardada só no aparelho.
 
 ## Pastas
@@ -17,12 +19,14 @@ Bíblia de estudo em português, comentada versículo a versículo, feita para o
 - `src/costumes.txt`: notas histórico-culturais, `título | versículos | texto`.
 - `src/glossario.txt` e `src/glossario-grego.txt`: número de Strong para o português.
 - `src/baixar_fontes.sh` e `src/aquifer.txt`: baixam as fontes em versões fixas.
+- `src/viagens.txt`: paradas das viagens. `src/midia.py`: mapas, fotos e traduções.
 - `src/build.py` e `src/notas.py`: montam `site/dados/`.
-- `testes/celular.js`: teste em tela de celular, com Playwright.
+- `testes/celular.js` e `testes/mapas.js`: testes em tela de celular, com Playwright.
 
 ## Montar e abrir
 
 ```sh
+# precisa de Python 3 com Pillow e do poppler-utils
 src/baixar_fontes.sh fontes
 python3 src/build.py fontes
 python3 -m http.server 8765 --directory site
@@ -36,6 +40,9 @@ Os textos de `src/capitulos/`, `src/comentario/` e `src/costumes.txt` foram escr
 - Biblica Study Notes, © 2023 Biblica Inc.: CC BY-SA 4.0
 - unfoldingWord Translation Notes, © 2022 unfoldingWord, aqui resumidas: CC BY-SA 4.0
 - UBS Dictionary of Biblical Hebrew, © 2023 United Bible Societies: CC BY-SA 4.0
+- Nova Versão de Acesso Livre: CC BY-SA 4.0. Bíblia Portuguesa Mundial: domínio público. Bíblia Livre Para Todos, © 2022 Free Bible Ministry, e Tradução para Tradutores, © 2018 Ellis W. Deibler Jr.: CC BY-SA 4.0
+- Lugares: ACAI, © 2024 BiblioNexus (CC BY-SA 4.0), e OpenBible.info (CC BY 4.0). Contornos: Natural Earth, domínio público
+- Fotos: UBS Images, © United Bible Societies (CC0 e CC BY-SA 4.0), e FIA Images, © 2025 Word Collective (CC BY-SA 4.0), reduzidas
 - Bíblia Livre: CC BY. STEPBible, Tyndale House Cambridge: CC BY 4.0. Referências: OpenBible.info, CC BY
 - Letras Figtree, Literata e Noto Serif Hebrew: SIL Open Font License 1.1
 

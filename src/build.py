@@ -161,6 +161,32 @@ for n,(t,tp,c,ps) in enumerate(dic):
         for p in sorted({p//1000 for p in ps if 1<=p//10**6<=66 and p//1000%1000}): tema[f'{IDS[p//1000-1]}.{p%1000}'].append(n)
 print('costumes em',len(usos),'versículos'); print('dicionário',len(dic),write('dic',reg,900_000))
 json.dump({'t':titulos,'c':tema,'u':usos},open(O+'/titulos.json','w'),ensure_ascii=False,separators=(',',':'))
+# mapas, fotos e outras traduções
+import midia
+G=D+'/geo'; vale=lambda b,c,v:(b,c) in text and 1<=v<=len(text[(b,c)])
+for sg,g in midia.traducoes(G,text,IDS).items():
+    print('tradução',sg,sum(bool(v) for x in g.values() for v in x),'versículos',write('t'+sg,[(K(k),g[k]) for k in ch if k in g],900_000))
+lug=midia.lugares(G); via=midia.viagens(lug,vale,None); print('lugares',len(lug),'viagens',len(via))
+json.dump({'l':[x[1:] for x in lug],'v':via},open(O+'/lugares.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(midia.base(G),open(O+'/mapa.json','w'),separators=(',',':'))
+ft=midia.fotos(G); fc=collections.defaultdict(list); usada=set()
+for i,t,_,rs in ft:
+    vis=set()
+    for a,z in rs:
+        b=a//10**6
+        for n in range(a//1000%1000,min(z//1000%1000,a//1000%1000+2)+1):
+            k=(IDS[b-1],n) if 1<=b<=66 else None
+            if k not in text: continue
+            v0=max(1,a%1000) if n==a//1000%1000 else 1; v1=min(len(text[k]),z%1000) if n==z//1000%1000 else len(text[k])
+            if v0<=v1 and (k,v0,v1) not in vis: vis.add((k,v0,v1)); fc[k].append([len(rs),i,t,v0,v1])
+for k,l in fc.items():
+    l.sort(); c=collections.Counter(); m=[]
+    for n,i,t,a,z in l:
+        c[t]+=(t,i) not in {(x[1],x[0]) for x in m}
+        if c[t]<=2 and (len({x[0] for x in m})<36 or i in {x[0] for x in m}): m.append([i,t,a,z]); usada.add(i)
+    fc[k]=m
+ft=[x for x in ft if x[0] in usada]
+ft.sort(key=lambda x:(min(a for a,_ in x[3]),x[1])); print('fotos',len(ft),'capítulos com foto',len(fc),write('fig',[(K(k),fc[k]) for k in ch if k in fc],500_000),write('img',list(zip([x[0] for x in ft],midia.comprime(ft))),320_000))
 idx={'n':[[i,[len(text[(i,c)]) for c in range(1,len(b['chapters'])+1)]] for i,b in zip(IDS,bl)],'blocos':index}
 # visão do capítulo, escrita para este aplicativo: src/capitulos/GEN.txt com linhas "1 texto"
 cap={}
