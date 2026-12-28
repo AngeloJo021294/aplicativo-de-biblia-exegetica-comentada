@@ -89,10 +89,11 @@ input[type=search]{appearance:none}input::-webkit-search-cancel-button{display:n
 #mfi{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:520px;max-height:44%;overflow-y:auto;background:#fff;border:1.5px solid #000;border-radius:20px;padding:14px 18px}#mfi h3{margin:0 44px 2px 0;font-size:20px}#mfi p{margin:0 0 8px}#mfi .nt{padding-right:36px}#mfi .row{margin:8px 0 0}#mfi .row .b{flex:1;padding:8px 10px}.fx{position:absolute;top:6px;right:6px}
 .chs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.ch{min-height:40px;border-radius:20px;padding:4px 14px;background:var(--card);font-weight:600}
 .mini{position:relative;display:block;width:100%;height:230px;border:1.5px solid #000;border-radius:16px;overflow:hidden;padding:0}.mini canvas{width:100%;height:100%;display:block}.mini b{position:absolute;left:10px;bottom:10px;background:#000;color:#fff;border-radius:20px;padding:7px 16px}
-.fig{display:block;padding:0;text-align:left;flex:none}.fig span{display:grid;place-items:center;background:var(--card);border-radius:12px;overflow:hidden;height:118px;width:158px;font-size:13px}.fig img,.amp img{filter:grayscale(1)}.cor .fig img,.cor .amp img{filter:none}.fig img{width:100%;height:100%;object-fit:cover}.fig small{display:block;font-size:13px;line-height:1.3;padding:5px 2px 0;max-width:158px}
+.fig{display:block;padding:0;text-align:left;flex:none}.fig span{display:grid;place-items:center;background:var(--card);border-radius:12px;overflow:hidden;height:118px;width:158px;font-size:13px}.fig img{width:100%;height:100%;object-fit:cover}.fig small{display:block;font-size:13px;line-height:1.3;padding:5px 2px 0;max-width:158px}
 .tira{display:flex;gap:10px;overflow-x:auto;margin:0 0 18px}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 10px}.fig.g span{width:100%}.fig.g small{max-width:none}
 .amp{display:grid;place-items:center;background:var(--card);border-radius:14px;min-height:180px;overflow:hidden}.amp span,.amp img{display:block;width:100%;height:auto;max-height:60dvh;object-fit:contain}
 .tr{border-top:1px solid var(--line);padding:14px 0}.tr p{font-family:Literata,Georgia,serif;margin:4px 0 6px!important}.tr small{color:var(--soft)}
+#semnet{border:1.5px solid #000;border-radius:16px;padding:14px 16px;margin:0 0 22px}#semnet p{margin:2px 0 10px}
 #fecha,#alca{display:none}
 #pe{display:flex;gap:8px;padding:10px clamp(16px,3vw,40px) 12px;flex:none;border-top:1px solid var(--line)}#pe button{flex:1;padding:8px 10px}#pe button:disabled{opacity:.45}
 @media(max-width:819px){
@@ -114,7 +115,7 @@ input[type=search]{appearance:none}input::-webkit-search-cancel-button{display:n
 <button class="ic" id="bfav" aria-label="Meus versículos"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
 <button class="ic" id="bfs" aria-label="Mudar tamanho da letra">Aa</button>
 </header>
-<main id="m"><section id="ler" aria-label="Texto bíblico"><div><h1 id="tit">Gênesis 1</h1><p class="sub" id="sub">Carregando o texto…</p><details id="res" hidden><summary>Resumo do capítulo</summary><p id="rest"></p></details><div id="vs"></div><div class="nav"><button id="ant">Anterior</button><button id="prox">Próximo</button></div>
+<main id="m"><section id="ler" aria-label="Texto bíblico"><div><div id="semnet" hidden><b>Use sem internet</b><p>Baixe uma vez, de preferência no Wi-Fi (cerca de 45 MB), e o aplicativo inteiro abre sem internet.</p><button class="b p" id="baixar">Baixar agora</button></div><h1 id="tit">Gênesis 1</h1><p class="sub" id="sub">Carregando o texto…</p><details id="res" hidden><summary>Resumo do capítulo</summary><p id="rest"></p></details><div id="vs"></div><div class="nav"><button id="ant">Anterior</button><button id="prox">Próximo</button></div>
 <p class="nt" style="margin-top:28px"><button class="r" id="off">Baixar tudo para usar sem internet</button></p><p class="nt"><button class="r" id="fontes">De onde vêm os textos</button></p></div></section>
 <aside id="painel" aria-label="Comentário"><button id="alca" aria-label="Expandir ou reduzir o comentário"></button><div id="topo"><div><h2 id="ref"></h2>
 <button class="ic2" id="copia" aria-label="Copiar versículo"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg></button>

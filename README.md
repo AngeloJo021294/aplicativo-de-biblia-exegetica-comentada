@@ -2,6 +2,8 @@
 
 Bíblia de estudo em português, comentada versículo a versículo, feita para o celular. Abre direto, sem conta nem login, pode ser instalada na tela inicial e funciona sem internet depois de baixada.
 
+Abrir: https://angelojo021294.github.io/aplicativo-de-biblia-exegetica-comentada/
+
 ## O que há em cada versículo
 
 - **Comentário**: exegese reformada (110 versículos), notas de estudo, expressões explicadas, visão do trecho e o capítulo em perspectiva reformada (os 1.189 capítulos) e costumes da época. Todos os 31.104 versículos têm pelo menos uma nota.
@@ -21,7 +23,7 @@ Bíblia de estudo em português, comentada versículo a versículo, feita para o
 - `src/baixar_fontes.sh` e `src/aquifer.txt`: baixam as fontes em versões fixas.
 - `src/viagens.txt`: paradas das viagens. `src/midia.py`: mapas, fotos e traduções.
 - `src/build.py` e `src/notas.py`: montam `site/dados/`.
-- `testes/celular.js` e `testes/mapas.js`: testes em tela de celular, com Playwright.
+- `testes/celular.js`, `testes/mapas.js` e `testes/sem-internet.js`: testes em tela de celular, com Playwright.
 
 ## Montar e abrir
 
@@ -31,6 +33,10 @@ src/baixar_fontes.sh fontes
 python3 src/build.py fontes
 python3 -m http.server 8765 --directory site
 ```
+
+## Publicar
+
+A ramificação `gh-pages` guarda só o aplicativo pronto (`site/` com `site/dados/`), e o GitHub Pages serve essa ramificação. Depois de montar: `src/publicar.sh`.
 
 ## Autoria e licenças
 

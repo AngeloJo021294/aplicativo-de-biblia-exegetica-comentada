@@ -8,6 +8,7 @@ const carrega=async()=>ok('fotos carregam',await m.evaluate(()=>{const i=documen
 await m.evaluate(()=>{painel.classList.add('cheio');document.querySelector('.gal')?.scrollIntoView()});await P(900);await foto('m-gal');await carrega();await m.tap('.fig');await P(600);await foto('m-foto');ok('foto ampliada',await m.evaluate(()=>document.querySelector('.amp img')?.naturalWidth>50));await m.tap('#dx');
 await m.evaluate(()=>document.querySelector('[data-m]').click());await P(900);await foto('m-mapa');ok('mapa abre',await m.isVisible('#tela'));
 // toque num lugar do capítulo
+const cores=await m.evaluate(()=>{const c=tela.getContext('2d').getImageData(0,0,tela.width,tela.height).data;let n=0;for(let i=0;i<c.length;i+=4)if(Math.abs(c[i]-c[i+2])>20)n++;return n/(c.length/4)});ok('mapa colorido',cores>.5);ok('fotos coloridas',await m.evaluate(()=>getComputedStyle(document.querySelector('.fig img')).filter)==='none');
 await m.tap('#mfe');await m.evaluate(()=>[...document.querySelectorAll('[data-lu]')].find(e=>/Sicar/.test(e.textContent)).click());await P(1100);await foto('m-lugar');ok('ficha do lugar',/Sicar/.test(await m.innerText('#mfi')));
 await m.tap('#mfi [data-mx]');await m.tap('#mais1');await m.tap('#menos');await m.mouse.move(200,300);await m.mouse.down();await m.mouse.move(120,420,{steps:4});await m.mouse.up();await P(300);
 await m.tap('#mvi');await P(400);await m.evaluate(()=>[...document.querySelectorAll('[data-g]')].filter(e=>/segunda viagem/.test(e.textContent)).pop().click());await P(1100);await foto('m-v1');

@@ -122,12 +122,11 @@ async function lerCap(k){const a=await cap('texto',k);if(tr==='texto')return a;c
 function escolheTr(){dialogo('Escolha a tradução',TR.map(([k,n,d])=>`<button class="x" data-tr="${k}" ${k===tr?'aria-current="true"':''}><b>${n}${k===tr?' ✓':''}</b><span>${d}</span></button>`).join('')+'<p class="nt">Todas têm licença livre. ARA, ARC, ACF, NAA e NVI têm direitos reservados e só podem entrar com autorização das editoras.</p>')}
 
 /* ---------- fotos ---------- */
-const FT={};let cor=ls('be-cor')==='1';document.documentElement.classList.toggle('cor',cor);
 const figura=([i,t],g)=>`<button class="fig${g?' g':''}" data-f="${i}" aria-label="Ampliar foto: ${esc(t)}"><span data-img="${i}" data-alt="${esc(t)}"></span><small>${esc(t)}</small></button>`;
 const chega=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){chega.unobserve(e.target);poe(e.target)}}),{rootMargin:'200px'});
 async function poe(e){const i=e.dataset.img;try{const x=await cap('img',i);if(!x||!e.isConnected)return;const m=new Image(x[0],x[1]);m.alt=e.dataset.alt;m.src='data:image/webp;base64,'+x[2];e.replaceChildren(m)}catch{e.textContent='Foto não carregada'}}
 const fotosEm=C=>C.querySelectorAll('[data-img]:empty').forEach(e=>chega.observe(e));
-function amplia(i,t){dialogo(t,`<div class="amp"><span data-img="${i}" data-alt="${esc(t)}"></span></div><div class="row"><button class="b" id="cores">${cor?'Ver em preto e branco':'Ver em cores'}</button></div><p class="nt">Foto ou ilustração: ${i[0]==='u'?'UBS Images, Sociedades Bíblicas Unidas':'FIA Images, © 2025 Word Collective'} (CC BY-SA 4.0 ou domínio público).</p>`);fotosEm($('dc'));$('cores').onclick=()=>{cor=!cor;ls('be-cor',cor?'1':'0');document.documentElement.classList.toggle('cor',cor);$('cores').textContent=cor?'Ver em preto e branco':'Ver em cores'}}
+function amplia(i,t){dialogo(t,`<div class="amp"><span data-img="${i}" data-alt="${esc(t)}"></span></div><p class="nt">Foto ou ilustração: ${i[0]==='u'?'UBS Images, Sociedades Bíblicas Unidas':'FIA Images, © 2025 Word Collective'} (CC BY-SA 4.0 ou domínio público).</p>`);fotosEm($('dc'));}
 
 /* ---------- mapa ---------- */
 const lugares=async()=>{if(!LG){const[a,b]=await Promise.all([arq('lugares'),arq('mapa')]);LG={l:a.l,v:a.v,b,cap:{}};a.l.forEach((x,n)=>x[8].forEach(r=>{const c=LG.cap[Math.floor(r/1e3)]??=[];if(c.at(-1)!==n)c.push(n)}))}return LG};
@@ -265,11 +264,20 @@ function ligaNota(i){$('nota').oninput=e=>{pend=[i,e.target.value];$('nst').text
 
 /* ---------- uso sem internet ---------- */
 const podeOff='serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname);
-if(podeOff)navigator.serviceWorker.register('sw.js').catch(()=>{});else $('off').parentNode.hidden=true;
+if(podeOff)navigator.serviceWorker.register('sw.js').catch(()=>{});else{$('off').parentNode.hidden=true;$('semnet').hidden=true}
+const LETRAS=['figtree-latin-ext-wght-normal.woff2','figtree-latin-wght-normal.woff2','literata-greek-ext-wght-normal.woff2','literata-greek-wght-normal.woff2','literata-latin-ext-wght-normal.woff2','literata-latin-wght-normal.woff2','noto-serif-hebrew-hebrew-500-normal.woff2'];
 async function baixa(){
-  const l=['indice','comentario','capitulos','titulos','lugares','mapa',...Object.entries(IX.blocos).flatMap(([t,m])=>[...new Set(Object.values(m))].map(n=>t+'-'+n))],b=$('off');let n=0;b.disabled=true;
-  try{await navigator.serviceWorker.ready;const f=[...l];await Promise.all([1,2,3,4].map(async()=>{let x;while(x=f.pop()){const r=await fetch('dados/'+x+'.json');if(!r.ok)throw 0;await r.blob();b.textContent=`Baixando: ${Math.round(++n/l.length*100)}%`}}));b.textContent='Pronto: a Bíblia inteira abre sem internet';ls('be-off','1')}
-  catch{b.disabled=false;b.textContent='O download parou. Tentar de novo'}
+  const l=['indice','comentario','capitulos','titulos','lugares','mapa',...Object.entries(IX.blocos).flatMap(([t,m])=>[...new Set(Object.values(m))].map(n=>t+'-'+n))].map(x=>'dados/'+x+'.json').concat(LETRAS.map(x=>'fontes/'+x));
+  const bs=[$('off'),$('baixar')],diz=t=>bs.forEach(b=>b.textContent=t);let n=0;bs.forEach(b=>b.disabled=true);diz('Baixando: 0%');
+  try{await navigator.serviceWorker.ready;navigator.storage?.persist?.().catch(()=>{});
+    // só começa quando o guardador de arquivos já cuida desta página
+    if(!navigator.serviceWorker.controller)await new Promise(ok=>{navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true});setTimeout(ok,4000)});
+    if(!navigator.serviceWorker.controller)throw 0;
+    const f=[...l],um=async x=>{for(let t=0;;t++)try{const r=await fetch(x);if(!r.ok)throw 0;await r.blob();return}catch(e){if(t>2)throw e;await new Promise(ok=>setTimeout(ok,900*(t+1)))}};
+    await Promise.all([1,2,3,4].map(async()=>{let x;while(x=f.pop()){await um(x);diz(`Baixando: ${Math.round(++n/l.length*100)}%`)}}));
+    const g=await caches.keys().then(k=>Promise.all(k.map(async c=>(await caches.open(c)).keys()))).then(a=>new Set(a.flat().map(q=>q.url)));if(l.some(x=>!g.has(new URL(x,location.href).href)))throw 0;
+    diz('Pronto: tudo abre sem internet');ls('be-off','1');avisa('Pronto. O aplicativo inteiro já funciona sem internet.');setTimeout(()=>$('semnet').hidden=true,2500)}
+  catch{bs.forEach(b=>b.disabled=false);diz('O download parou. Continuar')}
 }
 function fontes(){dialogo('De onde vêm os textos',`<p><strong>Exegese reformada, resumo dos capítulos e notas histórico-culturais:</strong> escritos pelo Claude para este aplicativo. Podem conter erro; prove tudo pela Escritura (${liga('At 17.11')}).</p><p><strong>Notas de estudo, introduções, temas e dicionário bíblico:</strong> Aquifer Open Study Notes e Aquifer Open Bible Dictionary, © 2026 Mission Mutual, adaptação de Tyndale Open Study Notes e Tyndale Open Bible Dictionary, © 2023 Tyndale House Publishers. CC BY-SA 4.0. São evangélicas, mas não especificamente reformadas.</p><p><strong>Visão do trecho:</strong> Biblica Study Notes, © 2023 Biblica Inc. CC BY-SA 4.0.</p><p><strong>Expressões explicadas:</strong> unfoldingWord Translation Notes, © 2022 unfoldingWord. CC BY-SA 4.0. As notas foram resumidas aqui.</p><p><strong>Dicionário hebraico:</strong> UBS Dictionary of Biblical Hebrew, © 2023 United Bible Societies. CC BY-SA 4.0.</p><p><strong>Traduções:</strong> Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles (CC BY); Nova Versão de Acesso Livre (CC BY-SA 4.0); Bíblia Portuguesa Mundial (domínio público); Bíblia Livre Para Todos, © 2022 Free Bible Ministry (CC BY-SA 4.0); Tradução para Tradutores, © 2018 Ellis W. Deibler Jr. (CC BY-SA 4.0).</p><p><strong>Mapas:</strong> nomes e descrições de ACAI, © 2024 BiblioNexus (CC BY-SA 4.0); posições de OpenBible.info (CC BY 4.0); contornos de Natural Earth (domínio público). Muitos lugares têm posição apenas provável, e o mapa avisa. As linhas das viagens ligam as paradas e não mostram o caminho exato.</p><p><strong>Fotos:</strong> UBS Images, © United Bible Societies (domínio público e CC BY-SA 4.0), e FIA Images, © 2025 Word Collective (CC BY-SA 4.0); reduzidas aqui. Algumas ilustrações são reconstituições. Imagens que retratam Jesus ou Deus foram deixadas de fora.</p><p><strong>Hebraico e grego:</strong> STEPBible, Tyndale House (CC BY 4.0). <strong>Referências:</strong> OpenBible.info (CC BY).</p><p hidden> <strong>Hebraico e grego:</strong> STEPBible, Tyndale House (CC BY 4.0). <strong>Referências:</strong> OpenBible.info (CC BY).</p><p>Licenças: creativecommons.org/licenses/by-sa/4.0 e creativecommons.org/licenses/by/4.0. As adaptações seguem as mesmas licenças.</p><p><strong>Para ler mais sobre costumes:</strong> Ralph Gower, Novo Manual dos Usos e Costumes dos Tempos Bíblicos (CPAD). O livro tem direitos reservados e não é reproduzido aqui.</p>`)}
 
@@ -318,7 +326,7 @@ document.addEventListener('click',e=>{
   else if(d.l)caps(d.l);
   else if(d.c){const[b,c]=d.c.split('.');$('dl').close();soltaNota();abre(b,+c,1)}
   else if(d.ir2){const r=lerR(d.ir2);$('dl').close();if($('mp').open)$('mp').close();soltaNota();abre(r.b,r.c,r.v,true)}
-  else if(t.id==='off')baixa();
+  else if(t.id==='off'||t.id==='baixar')baixa();
   else if(t.id==='fontes')fontes();
 });
 $('bmapa').onclick=()=>abreMapa();$('mfe').onclick=()=>$('mp').close();$('mvi').onclick=viagens;$('mais1').onclick=()=>MP?.zoom(1.7);$('menos').onclick=()=>MP?.zoom(1/1.7);
@@ -353,6 +361,6 @@ addEventListener('pagehide',soltaNota);
   NV=Object.fromEntries(IX.n);
   await document.fonts?.ready;const h=doHash(location.hash),r=h||doHash(ls('be-pos'))||cur;
   cur={b:'GEN',c:0,v:1};await abre(r.b,r.c,r.v,!!h);
-  if(ls('be-off')&&podeOff)$('off').textContent='Atualizar a cópia sem internet';
+  if(podeOff)$('semnet').hidden=!!ls('be-off');if(ls('be-off')&&podeOff)$('off').textContent='Atualizar a cópia sem internet';
 })();
 }
