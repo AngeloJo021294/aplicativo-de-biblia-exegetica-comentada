@@ -119,7 +119,11 @@ const TR=[['texto','Bíblia Livre','Almeida atualizada, literal'],['tnva','Nova 
 let tr=TR.some(t=>t[0]===ls('be-tr'))?ls('be-tr'):'texto';const nomeTr=()=>TR.find(t=>t[0]===(IX.blocos[tr][K()]?tr:'texto'))[1];
 const junto=t=>t==='↑'?'(junto com o versículo anterior)':t||'(este versículo não aparece nesta tradução)';
 async function lerCap(k){const a=await cap('texto',k);if(tr==='texto')return a;const b=await cap(tr,k);return b?a.map((_,i)=>junto(b[i])):a}
-function escolheTr(){dialogo('Escolha a tradução',TR.map(([k,n,d])=>`<button class="x" data-tr="${k}" ${k===tr?'aria-current="true"':''}><b>${n}${k===tr?' ✓':''}</b><span>${d}</span></button>`).join('')+'<p class="nt">Todas têm licença livre. ARA, ARC, ACF, NAA e NVI têm direitos reservados e só podem entrar com autorização das editoras.</p>')}
+function escolheTr(){dialogo('Escolha a tradução',TR.map(([k,n,d])=>`<button class="x" data-tr="${k}" ${k===tr?'aria-current="true"':''}><b>${n}${k===tr?' ✓':''}</b><span>${d}</span></button>`).join('')+'<p class="nt">Estas cinco têm licença livre e ficam no aplicativo.</p><h3>ARA, NVI, NVT e ARC</h3>'+fora(0))}
+
+// Versões com direitos reservados: o texto não fica aqui, o botão abre o mesmo trecho no Bible.com, que tem a licença.
+const FORA=[['ARA','Almeida Revista e Atualizada',1608],['NVI','Nova Versão Internacional',129],['NVT','Nova Versão Transformadora',1930],['ARC','Almeida Revista e Corrigida',212]];
+const fora=v=>`<div class="fr">${FORA.map(([s,n,i])=>`<a href="https://www.bible.com/pt/bible/${i}/${cur.b}.${cur.c}${v?'.'+v:''}.${s}" target="_blank" rel="noopener"><b>${s}</b><span>${n}</span></a>`).join('')}</div><p class="nt">Abrem ${v?'este versículo':'este capítulo'} no Bible.com e precisam de internet. O texto delas pertence às editoras, por isso não fica dentro do aplicativo.</p>`;
 
 /* ---------- fotos ---------- */
 const figura=([i,t],g)=>`<button class="fig${g?' g':''}" data-f="${i}" aria-label="Ampliar foto: ${esc(t)}"><span data-img="${i}" data-alt="${esc(t)}"></span><small>${esc(t)}</small></button>`;
@@ -234,7 +238,7 @@ async function painel(manter){
     }
     if(aba==='traducoes'){
       espera();const k=K(),a=await Promise.all(TR.map(([t])=>cap(t,k)));if(!ok())return;
-      C.innerHTML='<h3>Compare as traduções</h3>'+TR.map(([t,n,d],j)=>a[j]?`<section class="tr"><b>${n}</b><p>${esc(junto(a[j][cur.v-1]))}</p>${t===tr?'<small>Você está lendo nesta tradução.</small>':`<button class="r" data-tr="${t}">Ler nesta tradução</button>`}</section>`:'').join('')+(ORD.indexOf(cur.b)<39?'<p class="nt">Outras duas traduções aparecem aqui no Novo Testamento.</p>':'');
+      C.innerHTML='<h3>ARA, NVI, NVT e ARC</h3>'+fora(cur.v)+'<h3>Dentro do aplicativo</h3>'+TR.map(([t,n,d],j)=>a[j]?`<section class="tr"><b>${n}</b><p>${esc(junto(a[j][cur.v-1]))}</p>${t===tr?'<small>Você está lendo nesta tradução.</small>':`<button class="r" data-tr="${t}">Ler nesta tradução</button>`}</section>`:'').join('')+(ORD.indexOf(cur.b)<39?'<p class="nt">Outras duas traduções aparecem aqui no Novo Testamento.</p>':'');
     }
     if(aba==='nota'){C.innerHTML=`<h3><label for="nota">Minha nota sobre ${esc(rot(cur))}</label></h3><textarea id="nota" placeholder="Escreva sua meditação, dúvida ou esboço"></textarea><p class="nt" id="nst">A nota fica guardada neste aparelho.</p>`;$('nota').value=meus[i]?.nota||'';ligaNota(i)}
     if(aba==='palavras'){

@@ -11,7 +11,7 @@ Abrir: https://angelojo021294.github.io/aplicativo-de-biblia-exegetica-comentada
 - **Panorama**: autor, destinatários, data, contexto, intenção, doutrinas, esboço e o ensino de cada capítulo, nos 66 livros.
 - **Curiosidades** e costumes da época no meio da leitura (podem ser escondidos).
 - **Mapas e fotos**: mapa interativo com 1.029 lugares, 17 viagens passo a passo e 1.251 fotos, cada uma com a explicação de por que está ali e versão em alta, até 4K.
-- **Traduções**: cinco em português, três com a Bíblia inteira e duas só com o Novo Testamento.
+- **Traduções**: cinco em português, três com a Bíblia inteira e duas só com o Novo Testamento. ARA, NVI, NVT e ARC têm direitos reservados: botões abrem o mesmo versículo no Bible.com.
 - **Referências** cruzadas e **Minha nota**, guardada só no aparelho.
 
 ## Pastas
