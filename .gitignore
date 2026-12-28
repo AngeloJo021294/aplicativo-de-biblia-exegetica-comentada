@@ -1,5 +1,6 @@
 # gerado por src/build.py
 site/dados/
+site/fotos/
 # fontes baixadas por src/baixar_fontes.sh
 /fontes/
 *.zip

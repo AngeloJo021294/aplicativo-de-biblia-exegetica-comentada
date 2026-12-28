@@ -1,6 +1,6 @@
 """Mapas, fotos e outras traduções. Usado por build.py."""
-import json,glob,os,re,io,base64,collections
-from concurrent.futures import ThreadPoolExecutor
+import json,glob,os,re,io,base64,collections,shutil
+from concurrent.futures import ThreadPoolExecutor,ProcessPoolExecutor
 S=os.path.dirname(os.path.abspath(__file__))
 TIPO={'town':'Cidade','city':'Cidade','settlement':'Povoado','region':'Região','nation':'Nação','seaport':'Porto','campsite':'Acampamento','mountain':'Monte','province':'Província','valley':'Vale','river':'Rio','gate':'Porta','village':'Aldeia','hill':'Colina','spring':'Fonte','island':'Ilha','natural area':'Região','structure':'Construção','wilderness':'Deserto','well':'Poço','sea':'Mar','pool':'Tanque','fortification':'Fortaleza','tower':'Torre','road':'Estrada','mountain pass':'Passagem','plain':'Planície','garden':'Jardim','tree':'Árvore','lake':'Lago','body of water':'Mar'}
 AREA={'region','nation','province','sea','wilderness','natural area','plain','lake','body of water'}
@@ -97,22 +97,39 @@ def base(G):
 
 # fora: retratos de Cristo, do Espírito Santo e do trono de Deus (segundo mandamento), nudez, mapas em inglês e repetidas
 FORA=set('u429 u430 u472 u477 u506 u517 u521 u531 u442 u580 u581 u615 u616 u617 u632 u634 u818 u819 u005 u876 u1042 u869 a1156 a1613 a275 a1962 a1963 a1961 u451 u512 a703 a1735 a1442 a1443'.split())
-def fotos(G):
-    """[id, título, arquivo, [(início, fim)]] sem repetidas"""
+def motivos():
+    """título -> por que a foto está aqui (src/fotos.txt)"""
+    o={}
+    for l in open(S+'/fotos.txt').read().split('\n'):
+        if l and l[0]!='#':
+            a,b=l.split(' | ',1)
+            for t in a.split(' / '): o[t]=b
+    return o
+def fotos(G,heb={}):
+    """[id, título, arquivo, [(início, fim)]] sem repetidas. heb: versículo na contagem hebraica -> na nossa"""
     from PIL import Image
+    Image.MAX_IMAGE_PIXELS=None; mot=motivos()
+    def certo(i,x):
+        # na coleção UBS, a partir da foto 890 os livros do Novo Testamento estão um número atrás; 68 em diante são apócrifos
+        b=x//10**6
+        if i[0]=='u' and int(i[1:])>=890:
+            if b>=66: return 0
+            if b>=40: x+=10**6
+        return heb.get(x,x) if i[0]=='u' else x
     L=[]; vistos=set()
     for f in sorted(glob.glob(G+'/ui/*.content.json')):
         n=os.path.basename(f)[:-13]; p=sorted(glob.glob(f'{G}/px/{n}-*'),key=os.path.getsize)
         if p: a=json.load(open(f))[0]; L.append(('u'+n,a,p[-1]))
     for f in sorted(glob.glob(G+'/fi/por*.json')):
         for a in json.load(open(f)):
-            p=G+'/img/'+a['content_id']
+            p=G+'/orig/'+a['content_id']
+            if not os.path.exists(p): p=G+'/img/'+a['content_id']
             if a['content_id'] not in vistos and os.path.exists(p): vistos.add(a['content_id']); L.append((a['content_id'],a,p))
     o=[]; marca={}; tit=collections.Counter()
     for i,a,p in L:
-        if i in FORA: continue
-        r=[(int(q['start_ref']),int(q['end_ref'])) for q in a['associations']['passage']]
-        q=Image.open(p).convert('L').resize((9,8)).tobytes(); h=sum((q[y*9+x]>q[y*9+x+1])<<(y*8+x) for y in range(8) for x in range(8))
+        if i in FORA or a['title'].strip() not in mot: continue
+        r=[(certo(i,int(q['start_ref'])),certo(i,int(q['end_ref']))) for q in a['associations']['passage']]; r=[x for x in r if x[0] and x[1]>=x[0]]
+        q=Image.open(p); q.draft('L',(200,200)); q=q.convert('L').resize((9,8)).tobytes(); h=sum((q[y*9+x]>q[y*9+x+1])<<(y*8+x) for y in range(8) for x in range(8))
         if h in marca: marca[h][3]+=r; continue
         t=a['title'].strip()
         if i[0]=='a':
@@ -122,9 +139,27 @@ def fotos(G):
     return o
 def webp(p):
     from PIL import Image
-    im=Image.open(p).convert('RGBA'); b=Image.new('RGBA',im.size,'white'); b.alpha_composite(im); im=b.convert('RGB'); im.thumbnail((460,400),Image.LANCZOS); o=io.BytesIO(); im.save(o,'WEBP',quality=52,method=5); return [*im.size,base64.b64encode(o.getvalue()).decode()]
+    im=Image.open(p); im.draft('RGB',(1440,1440)); im=im.convert('RGBA'); b=Image.new('RGBA',im.size,'white'); b.alpha_composite(im); im=b.convert('RGB'); im.thumbnail((800,800),Image.LANCZOS); o=io.BytesIO(); im.save(o,'WEBP',quality=64,method=4); return [*im.size,base64.b64encode(o.getvalue()).decode()]
 def comprime(l):
     with ThreadPoolExecutor(6) as e: return list(e.map(lambda x:webp(x[2]),l))
+def _alta(x):
+    """a foto no maior tamanho disponível, até 4K (3840 pontos)"""
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS=None; p,o=x
+    if not os.path.exists(o):
+        im=Image.open(p); im.draft('RGB',(3840,3840)); im=im.convert('RGBA'); b=Image.new('RGBA',im.size,'white'); b.alpha_composite(im); im=b.convert('RGB')
+        im.thumbnail((3840,3840),Image.LANCZOS); im.save(o+'.t','WEBP',quality=74 if max(im.size)>1600 else 82,method=3); os.rename(o+'.t',o)
+    with Image.open(o) as im: return [*im.size,os.path.getsize(o)]
+def alta(l,G,site):
+    """grava site/fotos/<id>.webp e devolve [largura, altura, bytes] de cada uma"""
+    os.makedirs(G+'/hd',exist_ok=True); os.makedirs(site,exist_ok=True); quer={x[0]+'.webp' for x in l}
+    with ProcessPoolExecutor(os.cpu_count()) as e: r=list(e.map(_alta,[(x[2],f'{G}/hd/{x[0]}.webp') for x in l],chunksize=8))
+    for f in os.listdir(site):
+        if f not in quer: os.remove(f'{site}/{f}')
+    for f in quer:
+        a,b=f'{G}/hd/{f}',f'{site}/{f}'
+        if not os.path.exists(b) or os.path.getsize(a)!=os.path.getsize(b): shutil.copyfile(a,b)
+    return r
 
 def traducoes(G,text,IDS):
     """sigla -> {(livro, capítulo): [versículos]}"""

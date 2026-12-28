@@ -42,7 +42,7 @@ for l in open(D+'/xr.txt',encoding='utf-8').read().split('\n')[1:]:
     xr[(xm[a[0]],int(a[1]),int(a[2]))].append((int(p[2]),r))
 # original
 sb="Gen Exo Lev Num Deu Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Neh Est Job Psa Pro Ecc Sng Isa Jer Lam Ezk Dan Hos Jol Amo Oba Jon Mic Nam Hab Zep Hag Zec Mal Mat Mrk Luk Jhn Act Rom 1Co 2Co Gal Eph Php Col 1Th 2Th 1Ti 2Ti Tit Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Rev".split()
-sm=dict(zip(sb,IDS)); W=collections.defaultdict(list); W2=collections.defaultdict(list); unk=0
+sm=dict(zip(sb,IDS)); W=collections.defaultdict(list); W2=collections.defaultdict(list); unk=0; heb={}
 for f in sorted(glob.glob(D+'/step/Trans*/TA*.txt')):
     H='TAHOT' in f
     for l in open(f,encoding='utf-8-sig'):
@@ -50,6 +50,7 @@ for f in sorted(glob.glob(D+'/step/Trans*/TA*.txt')):
         if not m: continue
         p=l.rstrip('\n').split('\t'); k=(sm.get(m[1]),int(m[2]),max(1,int(m[3])))
         if k[0] is None: unk+=1; continue
+        if H and (q:=re.match(r'^\w+\.\d+\.\d+\((\d+)\.(\d+)\)',l)): heb[(IDS.index(k[0])+1)*10**6+int(q[1])*1000+int(q[2])]=(IDS.index(k[0])+1)*10**6+k[1]*1000+k[2]
         if H:
             s=re.search(r'\{(H\d+)',p[4]) or re.search(r'(H\d+)',p[4])
             w=[re.sub(r'\\.*','',p[1]).replace('/',''),re.sub(r'[./]','',p[2]).lower(),re.sub(r'\s*/\s*',' ',p[3]).strip(),'H'+str(int(s[1][1:])) if s else '',p[5]]
@@ -169,7 +170,7 @@ for sg,g in midia.traducoes(G,text,IDS).items():
 lug=midia.lugares(G); via=midia.viagens(lug,vale,None); print('lugares',len(lug),'viagens',len(via))
 json.dump({'l':[x[1:] for x in lug],'v':via},open(O+'/lugares.json','w'),ensure_ascii=False,separators=(',',':'))
 json.dump(midia.base(G),open(O+'/mapa.json','w'),separators=(',',':'))
-ft=midia.fotos(G); fc=collections.defaultdict(list); usada=set()
+ft=midia.fotos(G,heb); fc=collections.defaultdict(list); usada=set()
 for i,t,_,rs in ft:
     vis=set()
     for a,z in rs:
@@ -186,7 +187,18 @@ for k,l in fc.items():
         if c[t]<=2 and (len({x[0] for x in m})<36 or i in {x[0] for x in m}): m.append([i,t,a,z]); usada.add(i)
     fc[k]=m
 ft=[x for x in ft if x[0] in usada]
-ft.sort(key=lambda x:(min(a for a,_ in x[3]),x[1])); print('fotos',len(ft),'capítulos com foto',len(fc),write('fig',[(K(k),fc[k]) for k in ch if k in fc],500_000),write('img',list(zip([x[0] for x in ft],midia.comprime(ft))),320_000))
+ft.sort(key=lambda x:(min(a for a,_ in x[3]),x[1])); hd=midia.alta(ft,G,S+'/../site/fotos'); mot=midia.motivos(); mt=sorted({mot[x[1]] for x in ft}); mi={t:n for n,t in enumerate(mt)}
+json.dump({'t':mt,'f':{x[0]:[mi[mot[x[1]]],*h[:2]] for x,h in zip(ft,hd)},'mb':round(sum(h[2] for h in hd)/1e6)},open(O+'/fotos.json','w'),ensure_ascii=False,separators=(',',':'))
+print('em alta: 4K',sum(max(h[:2])>=3800 for h in hd),'Full HD ou mais',sum(max(h[:2])>=1900 for h in hd),'MB',round(sum(h[2] for h in hd)/1e6)); print('fotos',len(ft),'capítulos com foto',len(fc),write('fig',[(K(k),fc[k]) for k in ch if k in fc],500_000),write('img',list(zip([x[0] for x in ft],midia.comprime(ft))),320_000))
+# panorama de cada livro e curiosidades da leitura
+liv={}
+for b in open(S+'/livros.txt').read().split('\n# ')[1:]:
+    ls=b.strip().split('\n'); assert ls[0] in IDS; liv[ls[0]]={l[0]:l[2:].strip() for l in ls[1:]}; assert len(liv[ls[0]])==9,ls[0]
+assert len(liv)==66; json.dump(liv,open(O+'/livros.json','w'),ensure_ascii=False,indent=0)
+cur=collections.defaultdict(list)
+for l in open(S+'/curiosidades.txt').read().split('\n'):
+    if l and l[0]!='#': r,t=l.split('|',1); b,c,v=r.split('.'); assert vale(b,int(c),int(v)),r; cur[f'{b}.{c}'].append([int(v),t])
+json.dump(cur,open(O+'/curiosidades.json','w'),ensure_ascii=False,indent=0); print('curiosidades',sum(map(len,cur.values())),'em',len(cur),'capítulos')
 idx={'n':[[i,[len(text[(i,c)]) for c in range(1,len(b['chapters'])+1)]] for i,b in zip(IDS,bl)],'blocos':index}
 # visão do capítulo, escrita para este aplicativo: src/capitulos/GEN.txt com linhas "1 texto"
 cap={}

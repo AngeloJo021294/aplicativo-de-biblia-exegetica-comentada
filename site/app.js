@@ -76,9 +76,9 @@ for(const [i,n,a] of LV){NOME[i]=n;AB[i]=a.split(' ')[0];for(const x of [...a.sp
 // exato primeiro: "Jo" é João e "Jó" é Jó
 for(const x in EXA)ABR[sem(x)]=EXA[sem(x)]??EXA[x];
 const acha=x=>EXA[x.normalize('NFC').toLowerCase()]??ABR[sem(x)];
-const ABAS=[['comentario','Comentário'],['mapas','Mapas e fotos'],['traducoes','Traduções'],['palavras','Palavras'],['contexto','Contexto'],['refs','Referências'],['nota','Minha nota']];
+const ABAS=[['comentario','Comentário'],['mapas','Mapas e fotos'],['traducoes','Traduções'],['palavras','Palavras'],['contexto','Panorama'],['refs','Referências'],['nota','Minha nota']];
 
-let IX,NV={},PT={},CP={},TT={t:[],c:{},u:{}},LG=null,cur={b:'GEN',c:1,v:1},aba='comentario',txt=[],tok=0,meus={};
+let IX,NV={},PT={},CP={},LI={},CU={},FO={t:[],f:{}},TT={t:[],c:{},u:{}},LG=null,cur={b:'GEN',c:1,v:1},aba='comentario',txt=[],tok=0,meus={};
 const cache={};
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 const larga=()=>matchMedia('(min-width:820px)').matches;
@@ -126,7 +126,27 @@ const figura=([i,t],g)=>`<button class="fig${g?' g':''}" data-f="${i}" aria-labe
 const chega=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){chega.unobserve(e.target);poe(e.target)}}),{rootMargin:'200px'});
 async function poe(e){const i=e.dataset.img;try{const x=await cap('img',i);if(!x||!e.isConnected)return;const m=new Image(x[0],x[1]);m.alt=e.dataset.alt;m.src='data:image/webp;base64,'+x[2];e.replaceChildren(m)}catch{e.textContent='Foto não carregada'}}
 const fotosEm=C=>C.querySelectorAll('[data-img]:empty').forEach(e=>chega.observe(e));
-function amplia(i,t){dialogo(t,`<div class="amp"><span data-img="${i}" data-alt="${esc(t)}"></span></div><p class="nt">Foto ou ilustração: ${i[0]==='u'?'UBS Images, Sociedades Bíblicas Unidas':'FIA Images, © 2025 Word Collective'} (CC BY-SA 4.0 ou domínio público).</p>`);fotosEm($('dc'));}
+const quais=(i,l)=>[...new Map(l.filter(y=>y[0]===i).map(y=>[y[2]+'-'+y[3],y])).values()].slice(0,6);
+async function amplia(i,t){const f=FO.f[i]||[0,0,0],l=quais(i,(await cap('fig',K()).catch(()=>0))||[]);dialogo(t,`<button class="amp" data-z="${i}" aria-label="Ver em tela cheia"><span data-img="${i}" data-alt="${esc(t)}"></span></button><p class="nt">Toque na foto para ver em tela cheia${Math.max(f[1],f[2])>=3800?', em 4K':Math.max(f[1],f[2])>=1900?', em Full HD':''}.</p><h3>Por que esta foto está aqui</h3><p class="pq">${liga(FO.t[f[0]]||'')}</p>${l.length?`<p class="nt">Neste capítulo: ${l.map(y=>`${cur.c}.${y[2]}${y[3]>y[2]?'–'+y[3]:''}`).join(', ')}.</p>`:''}<p class="nt">Foto ou ilustração: ${i[0]==='u'?'UBS Images, Sociedades Bíblicas Unidas':'FIA Images, © 2025 Word Collective'} (CC BY-SA 4.0 ou domínio público).</p>`);fotosEm($('dc'));}
+// tela cheia: dois dedos ou toque duplo aproximam, um dedo arrasta
+const Z={s:1,x:0,y:0,w:1,h:1};
+const zp=()=>{const W=innerWidth,H=innerHeight,w=Z.w*Z.s,h=Z.h*Z.s;Z.x=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,Z.x));Z.y=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,Z.y));$('zimg').style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`};
+const zn=(k,x,y)=>{const s=Math.min(8,Math.max(1,Z.s*k)),r=s/Z.s;Z.x=x-(x-Z.x)*r;Z.y=y-(y-Z.y)*r;Z.s=s;zp()};
+let zvez=0;
+async function telaCheia(i){const m=++zvez,f=FO.f[i],I=$('zimg');if(!f)return;const e=Math.min(innerWidth/f[1],innerHeight/f[2]);Object.assign(Z,{s:1,x:0,y:0,w:f[1]*e,h:f[2]*e});I.style.width=Z.w+'px';I.style.height=Z.h+'px';I.src='';I.alt=$('dtit').textContent;$('zst').textContent='Carregando em alta…';$('zoom').showModal();zp();
+  try{const x=await cap('img',i);if(m===zvez&&x)I.src='data:image/webp;base64,'+x[2]}catch{}
+  const g=new Image();g.src='fotos/'+i+'.webp';g.decode().then(()=>{if(m!==zvez)return;I.src=g.src;$('zst').textContent='Aproxime com dois dedos';setTimeout(()=>m===zvez&&($('zst').textContent=''),2500)}).catch(()=>{if(m===zvez)$('zst').textContent='A versão em alta precisa de internet na primeira vez.'})}
+{const P=new Map();let d0=0,ta=0,mv=0;const E=$('zcx');
+E.onpointerdown=e=>{E.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);d0=0;mv=0};
+E.onpointermove=e=>{const a=P.get(e.pointerId);if(!a)return;const b=[e.clientX,e.clientY];mv+=Math.hypot(b[0]-a[0],b[1]-a[1]);P.set(e.pointerId,b);if(P.size===1){Z.x+=b[0]-a[0];Z.y+=b[1]-a[1];zp()}else{const[p,q]=[...P.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d0)zn(d/d0,(p[0]+q[0])/2,(p[1]+q[1])/2);d0=d}};
+E.onpointerup=E.onpointercancel=e=>{P.delete(e.pointerId);d0=0;if(mv<8&&!P.size){if(Date.now()-ta<350){zn(Z.s>1.2?1/8:3,e.clientX,e.clientY);ta=0}else ta=Date.now()}};
+E.onwheel=e=>{e.preventDefault();zn(e.deltaY<0?1.2:1/1.2,e.clientX,e.clientY)};$('zx').onclick=()=>$('zoom').close();$('zoom').addEventListener('close',()=>{zvez++;$('zimg').removeAttribute('src')})}
+
+/* ---------- panorama do livro ---------- */
+function panorama(b){const p=LI[b];if(!p)return'';const l=x=>`<ul>${x.split(/;\s+(?![^(]*\))/).map(y=>`<li>${liga(y[0].toUpperCase()+y.slice(1))}</li>`).join('')}</ul>`,s=(t,x)=>`<h3>${t}</h3><p>${liga(x)}</p>`,v=p.V.split('.');
+  return`<div class="pan">${s('Autor',p.A)}${s('Destinatários',p.L)}${s('Data',p.Q)}${s('Contexto',p.C)}${s('Intenção do autor',p.P)}<h3>Principais doutrinas</h3>${l(p.D)}<h3>Esboço</h3>${l(p.E)}${s('Cristo neste livro',p.J)}<h3>Versículo-chave</h3><p><button class="r" data-r="${p.V}">${esc(AB[b]+' '+v[1]+'.'+v[2])}</button></p></div>
+  <h3>O que o autor ensina em cada capítulo</h3>${NV[b].map((_,n)=>{const t=CP[b+'.'+(n+1)]||'',i=t.search(/[.!?](?=\s+[A-ZÀ-Ú"“])/),a=i<0?t:t.slice(0,i+1),r=i<0?'':t.slice(i+1).trim();return`<details class="cp"><summary><b>${n+1}</b><span>${esc(a)}</span></summary><div>${r?`<p>${liga(r)}</p>`:''}<button class="b" data-ir2="${b}.${n+1}.1">Abrir o capítulo</button></div></details>`}).join('')}<p class="nt">Panorama escrito pelo Claude em perspectiva reformada. Datas são aproximadas. Prove tudo pela Escritura (At 17.11).</p>`}
+const verPan=b=>dialogo('Panorama de '+NOME[b],panorama(b));
 
 /* ---------- mapa ---------- */
 const lugares=async()=>{if(!LG){const[a,b]=await Promise.all([arq('lugares'),arq('mapa')]);LG={l:a.l,v:a.v,b,cap:{}};a.l.forEach((x,n)=>x[8].forEach(r=>{const c=LG.cap[Math.floor(r/1e3)]??=[];if(c.at(-1)!==n)c.push(n)}))}return LG};
@@ -162,9 +182,9 @@ async function abre(b,c,v,foco){
   if(nova){
     $('tit').textContent=rot({b,c});$('sub').textContent='Carregando o texto…';$('vs').innerHTML='';
     try{const x=await lerCap(K());if(t!==tok)return;txt=x}catch{if(t===tok){txt=[];$('sub').innerHTML='Não foi possível carregar o texto. <button class="r" id="denovo">Tentar de novo</button>';$('denovo').onclick=()=>abre(b,c,v)}return}
-    $('vs').innerHTML=txt.map((x,i)=>`<button class="v" data-v="${i+1}"><i>${i+1}</i><span>${esc(x)}</span></button>`).join('');
+    texto();
     const p=ORD.indexOf(b);$('ant').disabled=!p&&c===1;$('prox').disabled=p===65&&c===22;
-    const rs=CP[K()];$('res').hidden=!rs;$('rest').innerHTML=rs?liga(rs):'';$('sub').innerHTML=`<button class="r" id="btr">${nomeTr()} ▾</button><br>Toque em um versículo para ler o comentário.`;$('btr').onclick=escolheTr;
+    const rs=CP[K()];$('res').hidden=!rs;$('rest').innerHTML=rs?liga(rs):'';$('sub').innerHTML=`<button class="r" id="btr">${nomeTr()} ▾</button><br>Toque em um versículo para ler o comentário.<br><button class="b" id="bpan" style="margin-top:12px">Panorama do livro</button>`;$('btr').onclick=escolheTr;$('bpan').onclick=()=>verPan(cur.b);
     $('ler').scrollTop=0;
   }
   pinta();
@@ -172,6 +192,11 @@ async function abre(b,c,v,foco){
   painel();
   if(v&&(foco||nova))document.querySelector(`.v[data-v="${cur.v}"]`)?.scrollIntoView({block:v===1?'nearest':larga()?'center':'start',behavior:'instant'});
 }
+// texto com as curiosidades e os costumes logo depois do versículo
+let mostraCu=ls('be-cu')!=='0';
+function texto(){const cu=mostraCu?CU[K()]||[]:[],ja=new Set();
+  $('vs').innerHTML=txt.map((x,i)=>{const n=i+1,u=mostraCu?(TT.u[K()+'.'+n]||[]).filter(t=>!ja.has(t)&&ja.add(t)):[];
+    return`<button class="v" data-v="${n}"><i>${n}</i><span>${esc(x)}</span></button>`+cu.filter(c=>c[0]===n).map(c=>`<aside class="cur"><b>Curiosidade</b>${liga(c[1])}</aside>`).join('')+u.map(t=>`<button class="cur us" data-t="${t}"><b>Costume da época</b>${esc(TT.t[t][0])}. Toque para ler.</button>`).join('')}).join('')}
 function pinta(){for(const e of document.querySelectorAll('.v')){const v=+e.dataset.v;e.classList.toggle('fav',!!meus[`${K()}.${v}`]?.fav);e.setAttribute('aria-pressed',v===cur.v)}}
 const mostra=s=>{$('painel').classList.toggle('off',!s);$('m').classList.toggle('ab',s)};
 function vai(d){let p=ORD.indexOf(cur.b),c=cur.c+d;if(c<1){if(!p)return;p--;c=NV[ORD[p]].length}else if(c>NV[cur.b].length){if(p===65)return;p++;c=1}abre(ORD[p],c,1).then(()=>{$('ler').scrollTop=0})}
@@ -218,7 +243,7 @@ async function painel(manter){
     }
     if(aba==='contexto'){
       espera();const t=await cap('intro',cur.b);if(!ok())return;const te=TT.c[K()]||[];
-      C.innerHTML=(te.length?`<h3>Temas, pessoas e costumes deste capítulo</h3>${te.map(n=>`<button class="x" data-t="${n}"><b>${esc(TT.t[n][0])}</b><span>${TT.t[n][1]}</span></button>`).join('')}`:'')+`<h3>Introdução a ${esc(NOME[cur.b])}</h3>${rico(t||'')}`;
+      C.innerHTML=`<h2 style="margin:4px 0 0">Panorama de ${esc(NOME[cur.b])}</h2>`+panorama(cur.b)+(te.length?`<h3>Temas, pessoas e costumes deste capítulo</h3>${te.map(n=>`<button class="x" data-t="${n}"><b>${esc(TT.t[n][0])}</b><span>${TT.t[n][1]}</span></button>`).join('')}`:'')+`<h3>Para se aprofundar em ${esc(NOME[cur.b])}</h3>${rico(t||'')}`;
     }
     if(aba==='refs'){
       espera();const o=(await cap('original',K()))?.[cur.v-1]?.[1]||[],l=[];
@@ -264,11 +289,15 @@ function ligaNota(i){$('nota').oninput=e=>{pend=[i,e.target.value];$('nst').text
 
 /* ---------- uso sem internet ---------- */
 const podeOff='serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname);
-if(podeOff)navigator.serviceWorker.register('sw.js').catch(()=>{});else{$('off').parentNode.hidden=true;$('semnet').hidden=true}
-const LETRAS=['figtree-latin-ext-wght-normal.woff2','figtree-latin-wght-normal.woff2','literata-greek-ext-wght-normal.woff2','literata-greek-wght-normal.woff2','literata-latin-ext-wght-normal.woff2','literata-latin-wght-normal.woff2','noto-serif-hebrew-hebrew-500-normal.woff2'];
+if(podeOff)navigator.serviceWorker.register('sw.js').catch(()=>{});else{$('off').parentNode.hidden=$('phd').hidden=true;$('semnet').hidden=true}
+const LETRAS=['eb-garamond-greek-ext-wght-normal.woff2','eb-garamond-greek-wght-normal.woff2','eb-garamond-latin-ext-wght-normal.woff2','eb-garamond-latin-wght-italic.woff2','eb-garamond-latin-wght-normal.woff2','figtree-latin-ext-wght-normal.woff2','figtree-latin-wght-normal.woff2','literata-greek-ext-wght-normal.woff2','literata-greek-wght-normal.woff2','literata-latin-ext-wght-normal.woff2','literata-latin-wght-normal.woff2','noto-serif-hebrew-hebrew-500-normal.woff2'];
 async function baixa(){
-  const l=['indice','comentario','capitulos','titulos','lugares','mapa',...Object.entries(IX.blocos).flatMap(([t,m])=>[...new Set(Object.values(m))].map(n=>t+'-'+n))].map(x=>'dados/'+x+'.json').concat(LETRAS.map(x=>'fontes/'+x));
-  const bs=[$('off'),$('baixar')],diz=t=>bs.forEach(b=>b.textContent=t);let n=0;bs.forEach(b=>b.disabled=true);diz('Baixando: 0%');
+  const l=['indice','comentario','capitulos','titulos','livros','curiosidades','fotos','lugares','mapa',...Object.entries(IX.blocos).flatMap(([t,m])=>[...new Set(Object.values(m))].map(n=>t+'-'+n))].map(x=>'dados/'+x+'.json').concat(LETRAS.map(x=>'fontes/'+x));
+  if(await guarda(l,[$('off'),$('baixar')],'Pronto: tudo abre sem internet')){ls('be-off','1');avisa('Pronto. O aplicativo inteiro já funciona sem internet.');setTimeout(()=>$('semnet').hidden=true,2500)}
+}
+async function baixaHd(){if(await guarda(Object.keys(FO.f).map(i=>'fotos/'+i+'.webp'),[$('offhd')],'Pronto: fotos em alta guardadas'))ls('be-offhd','1')}
+async function guarda(l,bs,fim){
+  const diz=t=>bs.forEach(b=>b.textContent=t);let n=0;bs.forEach(b=>b.disabled=true);diz('Baixando: 0%');
   try{await navigator.serviceWorker.ready;navigator.storage?.persist?.().catch(()=>{});
     // só começa quando o guardador de arquivos já cuida desta página
     if(!navigator.serviceWorker.controller)await new Promise(ok=>{navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true});setTimeout(ok,4000)});
@@ -276,15 +305,15 @@ async function baixa(){
     const f=[...l],um=async x=>{for(let t=0;;t++)try{const r=await fetch(x);if(!r.ok)throw 0;await r.blob();return}catch(e){if(t>2)throw e;await new Promise(ok=>setTimeout(ok,900*(t+1)))}};
     await Promise.all([1,2,3,4].map(async()=>{let x;while(x=f.pop()){await um(x);diz(`Baixando: ${Math.round(++n/l.length*100)}%`)}}));
     const g=await caches.keys().then(k=>Promise.all(k.map(async c=>(await caches.open(c)).keys()))).then(a=>new Set(a.flat().map(q=>q.url)));if(l.some(x=>!g.has(new URL(x,location.href).href)))throw 0;
-    diz('Pronto: tudo abre sem internet');ls('be-off','1');avisa('Pronto. O aplicativo inteiro já funciona sem internet.');setTimeout(()=>$('semnet').hidden=true,2500)}
+    diz(fim);bs.forEach(b=>b.disabled=false);return true}
   catch{bs.forEach(b=>b.disabled=false);diz('O download parou. Continuar')}
 }
-function fontes(){dialogo('De onde vêm os textos',`<p><strong>Exegese reformada, resumo dos capítulos e notas histórico-culturais:</strong> escritos pelo Claude para este aplicativo. Podem conter erro; prove tudo pela Escritura (${liga('At 17.11')}).</p><p><strong>Notas de estudo, introduções, temas e dicionário bíblico:</strong> Aquifer Open Study Notes e Aquifer Open Bible Dictionary, © 2026 Mission Mutual, adaptação de Tyndale Open Study Notes e Tyndale Open Bible Dictionary, © 2023 Tyndale House Publishers. CC BY-SA 4.0. São evangélicas, mas não especificamente reformadas.</p><p><strong>Visão do trecho:</strong> Biblica Study Notes, © 2023 Biblica Inc. CC BY-SA 4.0.</p><p><strong>Expressões explicadas:</strong> unfoldingWord Translation Notes, © 2022 unfoldingWord. CC BY-SA 4.0. As notas foram resumidas aqui.</p><p><strong>Dicionário hebraico:</strong> UBS Dictionary of Biblical Hebrew, © 2023 United Bible Societies. CC BY-SA 4.0.</p><p><strong>Traduções:</strong> Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles (CC BY); Nova Versão de Acesso Livre (CC BY-SA 4.0); Bíblia Portuguesa Mundial (domínio público); Bíblia Livre Para Todos, © 2022 Free Bible Ministry (CC BY-SA 4.0); Tradução para Tradutores, © 2018 Ellis W. Deibler Jr. (CC BY-SA 4.0).</p><p><strong>Mapas:</strong> nomes e descrições de ACAI, © 2024 BiblioNexus (CC BY-SA 4.0); posições de OpenBible.info (CC BY 4.0); contornos de Natural Earth (domínio público). Muitos lugares têm posição apenas provável, e o mapa avisa. As linhas das viagens ligam as paradas e não mostram o caminho exato.</p><p><strong>Fotos:</strong> UBS Images, © United Bible Societies (domínio público e CC BY-SA 4.0), e FIA Images, © 2025 Word Collective (CC BY-SA 4.0); reduzidas aqui. Algumas ilustrações são reconstituições. Imagens que retratam Jesus ou Deus foram deixadas de fora.</p><p><strong>Hebraico e grego:</strong> STEPBible, Tyndale House (CC BY 4.0). <strong>Referências:</strong> OpenBible.info (CC BY).</p><p hidden> <strong>Hebraico e grego:</strong> STEPBible, Tyndale House (CC BY 4.0). <strong>Referências:</strong> OpenBible.info (CC BY).</p><p>Licenças: creativecommons.org/licenses/by-sa/4.0 e creativecommons.org/licenses/by/4.0. As adaptações seguem as mesmas licenças.</p><p><strong>Para ler mais sobre costumes:</strong> Ralph Gower, Novo Manual dos Usos e Costumes dos Tempos Bíblicos (CPAD). O livro tem direitos reservados e não é reproduzido aqui.</p>`)}
+function fontes(){dialogo('De onde vêm os textos',`<p><strong>Exegese reformada, resumo dos capítulos, notas histórico-culturais,</strong> panoramas, curiosidades e explicações das fotos: escritos pelo Claude para este aplicativo. Podem conter erro; prove tudo pela Escritura (${liga('At 17.11')}).</p><p><strong>Notas de estudo, introduções, temas e dicionário bíblico:</strong> Aquifer Open Study Notes e Aquifer Open Bible Dictionary, © 2026 Mission Mutual, adaptação de Tyndale Open Study Notes e Tyndale Open Bible Dictionary, © 2023 Tyndale House Publishers. CC BY-SA 4.0. São evangélicas, mas não especificamente reformadas.</p><p><strong>Visão do trecho:</strong> Biblica Study Notes, © 2023 Biblica Inc. CC BY-SA 4.0.</p><p><strong>Expressões explicadas:</strong> unfoldingWord Translation Notes, © 2022 unfoldingWord. CC BY-SA 4.0. As notas foram resumidas aqui.</p><p><strong>Dicionário hebraico:</strong> UBS Dictionary of Biblical Hebrew, © 2023 United Bible Societies. CC BY-SA 4.0.</p><p><strong>Traduções:</strong> Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles (CC BY); Nova Versão de Acesso Livre (CC BY-SA 4.0); Bíblia Portuguesa Mundial (domínio público); Bíblia Livre Para Todos, © 2022 Free Bible Ministry (CC BY-SA 4.0); Tradução para Tradutores, © 2018 Ellis W. Deibler Jr. (CC BY-SA 4.0).</p><p><strong>Mapas:</strong> nomes e descrições de ACAI, © 2024 BiblioNexus (CC BY-SA 4.0); posições de OpenBible.info (CC BY 4.0); contornos de Natural Earth (domínio público). Muitos lugares têm posição apenas provável, e o mapa avisa. As linhas das viagens ligam as paradas e não mostram o caminho exato.</p><p><strong>Fotos:</strong> UBS Images, © United Bible Societies (domínio público e CC BY-SA 4.0), e FIA Images, © 2025 Word Collective (CC BY-SA 4.0); convertidas aqui. Algumas ilustrações são reconstituições. Imagens que retratam Jesus ou Deus foram deixadas de fora.</p><p><strong>Hebraico e grego:</strong> STEPBible, Tyndale House (CC BY 4.0). <strong>Referências:</strong> OpenBible.info (CC BY).</p><p>Licenças: creativecommons.org/licenses/by-sa/4.0 e creativecommons.org/licenses/by/4.0. As adaptações seguem as mesmas licenças.</p><p><strong>Para ler mais sobre costumes:</strong> Ralph Gower, Novo Manual dos Usos e Costumes dos Tempos Bíblicos (CPAD). O livro tem direitos reservados e não é reproduzido aqui.</p>`)}
 
 /* ---------- diálogos ---------- */
 function dialogo(t,h){$('dtit').textContent=t;$('dc').innerHTML=h;$('dc').scrollTop=0;if(!$('dl').open)$('dl').showModal()}
 function livros(){const g=(t,l)=>`<h3>${t}</h3><div class="gr">${l.map(b=>`<button data-l="${b}" ${b===cur.b?'aria-current="true"':''}>${NOME[b]}</button>`).join('')}</div>`;dialogo('Escolha o livro',g('Antigo Testamento',ORD.slice(0,39))+g('Novo Testamento',ORD.slice(39)));$('dc').querySelector('[aria-current]')?.focus()}
-function caps(b){dialogo(NOME[b],`<p><button class="r" id="volta">Todos os livros</button></p><h3>Capítulo</h3><div class="gr n">${NV[b].map((_,n)=>`<button data-c="${b}.${n+1}" ${b===cur.b&&n+1===cur.c?'aria-current="true"':''}>${n+1}</button>`).join('')}</div>`);$('volta').onclick=livros}
+function caps(b){dialogo(NOME[b],`<div class="row"><button class="b p" data-pan="${b}">Panorama do livro</button><button class="b" id="volta">Todos os livros</button></div><h3>Capítulo</h3><div class="gr n">${NV[b].map((_,n)=>`<button data-c="${b}.${n+1}" ${b===cur.b&&n+1===cur.c?'aria-current="true"':''}>${n+1}</button>`).join('')}</div>`);$('volta').onclick=livros}
 async function previa(s){const r=lerR(s),f=Math.min(r.f||r.v,NV[r.b][r.c-1]);dialogo(rot(r),'<p class="nt">Carregando…</p>');
   try{const x=await lerCap(r.b+'.'+r.c);$('dc').innerHTML=x.slice(r.v-1,f).map((t,n)=>`<p class="cita" style="color:inherit"><b>${r.v+n}</b> ${esc(t)}</p>`).join('')+`<div class="row"><button class="b p" data-ir2="${r.b}.${r.c}.${r.v}">Estudar este texto</button></div>`}catch{$('dc').innerHTML='<p>Não foi possível carregar o texto.</p>'}}
 function favoritos(){
@@ -311,6 +340,11 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.v){soltaNota();abre(cur.b,cur.c,+d.v,false).then(()=>{if(!larga()){mostra(true);t.scrollIntoView({block:'start'})}})}
   else if(d.a){soltaNota();aba=d.a;ls('be-aba',aba);painel()}
+  else if(d.z)telaCheia(d.z);
+  else if(d.pan)verPan(d.pan);
+  else if(d.tm){fs=+d.tm;ls('be-tm',fs);tam();letra()}
+  else if(d.le){ls('be-le',d.le);tam();letra()}
+  else if(d.cu){mostraCu=d.cu==='1';ls('be-cu',d.cu);const p=$('ler').scrollTop;texto();pinta();$('ler').scrollTop=p;letra()}
   else if(d.f)amplia(d.f,t.querySelector('small').textContent);
   else if(d.tr){tr=d.tr;ls('be-tr',tr);todosT=null;if($('dl').open)$('dl').close();soltaNota();const p=$('ler').scrollTop;txt=[];abre(cur.b,cur.c,cur.v).then(()=>{$('ler').scrollTop=p})}
   else if('m' in d)abreMapa();
@@ -327,6 +361,7 @@ document.addEventListener('click',e=>{
   else if(d.c){const[b,c]=d.c.split('.');$('dl').close();soltaNota();abre(b,+c,1)}
   else if(d.ir2){const r=lerR(d.ir2);$('dl').close();if($('mp').open)$('mp').close();soltaNota();abre(r.b,r.c,r.v,true)}
   else if(t.id==='off'||t.id==='baixar')baixa();
+  else if(t.id==='offhd')baixaHd();
   else if(t.id==='fontes')fontes();
 });
 $('bmapa').onclick=()=>abreMapa();$('mfe').onclick=()=>$('mp').close();$('mvi').onclick=viagens;$('mais1').onclick=()=>MP?.zoom(1.7);$('menos').onclick=()=>MP?.zoom(1/1.7);
@@ -345,9 +380,11 @@ for(const e of[al,$('ref')]){e.style.touchAction='none';e.onpointerdown=v=>{y0=v
 // deslizar para os lados no comentário troca de versículo
 let t0=null;$('corpo').addEventListener('touchstart',e=>{t0=e.touches.length===1&&e.target.tagName!=='TEXTAREA'?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
 $('corpo').addEventListener('touchend',e=>{if(!t0)return;const x=e.changedTouches[0].clientX-t0[0],y=e.changedTouches[0].clientY-t0[1];t0=null;if(Math.abs(x)>70&&Math.abs(x)>2*Math.abs(y))passa(x<0?1:-1)},{passive:true});
-const TM=[17,19,22,26];let fs=TM.indexOf(+ls('be-fs'));if(fs<0)fs=1;
-const tam=()=>document.documentElement.style.setProperty('--fs',TM[fs]+'px');tam();
-$('bfs').onclick=()=>{fs=(fs+1)%TM.length;ls('be-fs',TM[fs]);tam()};
+// letra: a Garamond é mais miúda, por isso ganha alguns pontos
+const TM=[17,19,22,26,31],LE=[['classica','Clássica','"EB Garamond"'],['livro','Livro','Literata'],['simples','Simples','Figtree']];let fs=ls('be-tm')===null?Math.max(1,TM.indexOf(+ls('be-fs'))):+ls('be-tm')||0;
+const qualLe=()=>LE.some(x=>x[0]===ls('be-le'))?ls('be-le'):'classica',tam=()=>{const e=document.documentElement,l=qualLe();e.dataset.letra=l;e.style.setProperty('--fs',Math.round(TM[fs]*(l==='classica'?1.15:1))+'px')};tam();
+const letra=()=>dialogo('Letra e leitura',`<h3>Tipo de letra</h3><div class="op">${LE.map(([k,n,f])=>`<button data-le="${k}" aria-pressed="${k===qualLe()}" style='font:500 21px ${f}'>${n}</button>`).join('')}</div><h3>Tamanho</h3><div class="op">${TM.map((n,i)=>`<button data-tm="${i}" aria-pressed="${i===fs}" aria-label="Tamanho ${i+1}" style="font-size:${n}px">A</button>`).join('')}</div><p class="cita" style="color:#000;font-size:var(--fs)!important;margin-top:16px">${esc(txt[cur.v-1]||'')}</p><h3>Curiosidades no meio do texto</h3><div class="op"><button data-cu="1" aria-pressed="${mostraCu}">Mostrar</button><button data-cu="0" aria-pressed="${!mostraCu}">Esconder</button></div>`);
+$('bfs').onclick=letra;
 document.addEventListener('keydown',e=>{if($('dl').open||$('mp').open||/INPUT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowRight')vai(1);if(e.key==='ArrowLeft')vai(-1);if(e.key==='/'){e.preventDefault();busca()}});
 const doHash=s=>{const m=(s||'').match(/^#?(\w{3})-(\d+)(?:-(\d+))?$/);if(!m)return null;const r={b:m[1].toUpperCase(),c:+m[2],v:+m[3]||1};return vale(r)?r:null};
 const pelaUrl=()=>{const r=doHash(location.hash);if(r&&id(r)!==id())abre(r.b,r.c,r.v,true)};
@@ -357,10 +394,10 @@ addEventListener('pagehide',soltaNota);
 (async()=>{
   aba=ABAS.some(a=>a[0]===ls('be-aba'))?ls('be-aba'):'comentario';
   if(!larga())mostra(false);
-  try{[IX,PT,CP,TT]=await Promise.all(['indice','comentario','capitulos','titulos'].map(arq))}catch{$('sub').textContent='Não foi possível carregar a Bíblia. Recarregue a página.';return}
+  try{[IX,PT,CP,TT,LI,CU,FO]=await Promise.all(['indice','comentario','capitulos','titulos','livros','curiosidades','fotos'].map(arq))}catch{$('sub').textContent='Não foi possível carregar a Bíblia. Recarregue a página.';return}
   NV=Object.fromEntries(IX.n);
   await document.fonts?.ready;const h=doHash(location.hash),r=h||doHash(ls('be-pos'))||cur;
   cur={b:'GEN',c:0,v:1};await abre(r.b,r.c,r.v,!!h);
-  if(podeOff)$('semnet').hidden=!!ls('be-off');if(ls('be-off')&&podeOff)$('off').textContent='Atualizar a cópia sem internet';
+  if(podeOff)$('semnet').hidden=!!ls('be-off');if(ls('be-off')&&podeOff)$('off').textContent='Atualizar a cópia sem internet';$('offhd').textContent=ls('be-offhd')?'Fotos em alta guardadas neste aparelho':`Baixar também as fotos em alta (cerca de ${FO.mb} MB, só no Wi-Fi)`;
 })();
 }
